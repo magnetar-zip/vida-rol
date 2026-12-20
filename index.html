@@ -654,11 +654,13 @@ function renderFicha(){
     ${top.length ? "<hr class='rule'>" + top.map(s=>`<div style="display:flex;gap:8px"><span>${esc(s.name)}</span><span style="margin-left:auto;color:var(--gold2)">nivel ${s.level}</span></div>`).join("") : ""}`;
 }
 
-let treeDrawn = false;
+let treeDrawn = false, showEmpty = false;
 function renderTree(){
   const open = new Set([...document.querySelectorAll(".branch[open]")].map(d=>d.dataset.id));
   const openAll = !treeDrawn; treeDrawn = true;
-  const vacio = st.ramas.every(r => !r.skills.length);
+  const vacias = st.ramas.filter(r => !r.skills.length);
+  const visibles = showEmpty ? st.ramas : st.ramas.filter(r => r.skills.length);
+  const vacio = !st.ramas.some(r => r.skills.length);
   document.getElementById("treeWrap").innerHTML = (vacio ? `<div class="card call">
       <h2>Tu árbol está vacío</h2>
       <p class="muted" style="margin:0 0 10px">Haz el test inicial para partir con lo que ya sabes, o busca en el catálogo las skills que te interesen.</p>
@@ -666,7 +668,7 @@ function renderTree(){
         <button class="btn gold" data-act="test">Test inicial</button>
         <button class="btn" data-act="goexplore">Explorar skills</button>
       </div>
-    </div>` : "") + st.ramas.map(r => {
+    </div>` : "") + visibles.map(r => {
     const done = r.skills.filter(s=>s.level>0).length;
     return `<details class="branch" data-id="${r.id}" ${openAll||open.has(r.id)?"open":""}>
       <summary>
@@ -683,7 +685,9 @@ function renderTree(){
         </div>
       </div>
     </details>`;
-  }).join("");
+  }).join("") + (vacias.length && !vacio ? `<button class="btn sm block" data-act="togglevacias">
+      ${showEmpty ? "Ocultar" : "Mostrar"} ${vacias.length} rama${vacias.length>1?"s":""} sin skills
+    </button>` : "");
 }
 
 function skillHTML(s){
@@ -728,6 +732,7 @@ function renderExplore(){
   const hide = document.getElementById("exHide").checked;
   const mine = new Set(allSkills().map(s => s.cat).filter(Boolean));
 
+  const abiertas = new Set([...document.querySelectorAll("#exWrap .branch[open]")].map(d => d.dataset.id));
   let total = 0;
   const html = catRamas().filter(r => !only || r.id === only).map(r => {
     const list = r.skills.filter(s => {
@@ -737,8 +742,14 @@ function renderExplore(){
     });
     if(!list.length) return "";
     total += list.length;
-    return `<div class="card">
-      <h2>${esc(r.icon)} ${esc(r.name)} <span class="act muted">${list.length}</span></h2>
+    const abierta = !!q || only === r.id || abiertas.has(r.id);
+    return `<details class="branch" data-id="${r.id}" ${abierta?"open":""}>
+      <summary>
+        <span class="bi">${esc(r.icon)}</span>
+        <span class="bn">${esc(r.name)}</span>
+        <span class="bc">${list.length} ▾</span>
+      </summary>
+      <div class="body">
       ${list.map(s => {
         const have = mine.has(s.id);
         const reqs = (s.requires||[]).map(x => {
@@ -754,7 +765,8 @@ function renderExplore(){
                  : `<button class="btn sm gold" data-act="addcat" data-c="${esc(s.id)}">Agregar</button>`}
         </div>`;
       }).join("")}
-    </div>`;
+      </div>
+    </details>`;
   }).join("");
 
   wrap.innerHTML = html || `<div class="card"><p class="muted" style="margin:0">Nada que mostrar con ese filtro.
@@ -853,6 +865,7 @@ document.addEventListener("click", ev => {
   if(act === "setlvl") return setLevel(b.dataset.s, +b.dataset.v);
   if(act === "addcat") return addFromCatalog(b.dataset.c);
   if(act === "test") return testForm();
+  if(act === "togglevacias"){ showEmpty = !showEmpty; renderTree(); return; }
   if(act === "goexplore") return document.querySelector('nav button[data-view="explorar"]').click();
   if(act === "editskill") return skillForm(b.dataset.s);
   if(act === "addskill") return skillForm(null, b.dataset.r);
