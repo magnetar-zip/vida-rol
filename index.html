@@ -107,7 +107,7 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 .orn span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
 .orn span::before{content:"◆ ";opacity:.65}
 .orn span::after{content:" ◆";opacity:.65}
-.feat{display:flex;gap:11px;align-items:center;padding:9px 0;border-top:1px solid #2b2318}
+.feat{display:flex;gap:11px;align-items:center;padding:9px 0;border-top:1px solid #2b2318;cursor:pointer}
 .feat + .orn{margin-top:22px}
 .orn + .feat{border-top:0}
 .feat .fi{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--gold);
@@ -121,6 +121,14 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 .bar i{width:7px;height:7px;background:#2b2418;border:1px solid #3a2f21;transform:rotate(45deg)}
 .bar i.on{background:linear-gradient(#e8c75a,#a8831c);border-color:var(--gold2)}
 .feat.lock{opacity:.5}
+.feat .fh{font-size:12px;color:#bdae92;font-style:italic;margin-top:2px}
+.skill .fh{font-size:12px;color:#bdae92;font-style:italic;margin:2px 0 4px}
+.hito{display:flex;gap:9px;padding:7px 0;border-top:1px solid var(--line);align-items:baseline}
+.hito:first-child{border-top:0}
+.hito b{color:var(--dim);font-size:11px;font-weight:normal;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;min-width:58px}
+.hito.on b{color:var(--gold2)}
+.hito.on span{color:var(--ink)}
+.hito span{color:var(--dim);font-size:14px}
 .feat.lock .fa{color:#c08b4a;text-transform:none;letter-spacing:0;font-size:11px}
 
 .cat{border-top:1px solid var(--line);padding:10px 2px;display:flex;gap:10px;align-items:flex-start}
@@ -454,10 +462,11 @@ async function loadCatalog(){
     if(!d || !Array.isArray(d.ramas)) throw new Error("formato inesperado");
     CAT = d;
     linkCatalog();
+    applyFusion();
   }catch(e){
     CATERR = String(e.message || e);
   }
-  renderExplore(); renderTestCall();
+  renderAll();
 }
 function linkCatalog(){
   const byName = {};
@@ -470,6 +479,60 @@ function linkCatalog(){
   }));
   if(touched) save();
 }
+/* las sub-skills de versiones anteriores se funden en la skill general */
+function applyFusion(){
+  const fus = (CAT && CAT.fusion) || {};
+  if(!Object.keys(fus).length) return;
+  let touched = false;
+  const fused = new Set();
+  st.ramas.forEach(r => r.skills.forEach(sk => {
+    const nuevo = sk.cat && fus[sk.cat];
+    if(nuevo){ sk.cat = nuevo; fused.add(sk.id); touched = true; }
+  }));
+
+  const visto = {}, reemplazo = {};
+  st.ramas.forEach(r => {
+    r.skills = r.skills.filter(sk => {
+      if(!sk.cat) return true;
+      const prev = visto[sk.cat];
+      if(!prev){ visto[sk.cat] = sk; return true; }
+      prev.level = Math.max(prev.level||0, sk.level||0);
+      if(sk.note && !prev.note) prev.note = sk.note;
+      if(fused.has(sk.id)) fused.add(prev.id);
+      reemplazo[sk.id] = prev.id;
+      touched = true;
+      return false;
+    });
+  });
+
+  st.ramas.forEach(r => r.skills.forEach(sk => {
+    if(fused.has(sk.id)){
+      const c = catSkill(sk.cat);
+      if(c){ sk.name = c.name; sk.attrs = c.attrs || sk.attrs; sk.requires = []; }
+    }
+  }));
+
+  const ids = new Set(allSkills().map(x => x.id));
+  st.ramas.forEach(r => r.skills.forEach(sk => {
+    const antes = JSON.stringify(sk.requires||[]);
+    const mapeado = {};
+    (sk.requires||[]).forEach(q => {
+      const t = reemplazo[q.skill] || q.skill;
+      if(t === sk.id || !ids.has(t)) return;
+      mapeado[t] = Math.max(mapeado[t]||0, q.level);
+    });
+    sk.requires = Object.keys(mapeado).map(k => ({skill:k, level:mapeado[k]}));
+    if(JSON.stringify(sk.requires) !== antes) touched = true;
+  }));
+
+  if(touched){
+    st.seen.unlocked = allSkills().filter(x => (x.requires||[]).length && unlockState(x).open).map(x => x.id);
+    const sc = attrScores(); Object.keys(sc).forEach(k => st.seen.attrs[k] = sc[k]);
+    st.seen.lvl = charLevel();
+    save();
+  }
+}
+
 function ensureRama(cid){
   let r = st.ramas.find(x => x.cat === cid);
   if(r) return r;
@@ -695,13 +758,15 @@ function sheetHTML(){
     <div class="orn"><span>${esc(r.name)}</span></div>
     ${r.skills.map(sk => {
       const u = unlockState(sk);
-      return `<div class="feat ${u.open?"":"lock"}">
+      return `<div class="feat ${u.open?"":"lock"}" data-act="hitos" data-s="${sk.id}">
         <div class="fi">${esc(r.icon||"✦")}</div>
         <div class="fw">
           <div class="fn">${esc(sk.name)}</div>
           <div class="fa">${u.open
             ? ((sk.attrs||[]).map(a=>ATTRS[a]?ATTRS[a][1]:a).join(" · ") || "sin atributo")
             : "Requiere " + u.missing.map(esc).join(" y ")}</div>
+          ${(() => { const h = u.open && hitoActual(sk); return h
+            ? `<div class="fh">${h.siguiente?"Al nivel "+hitosDe(sk)[0].level+": ":""}${esc(h.texto)}</div>` : ""; })()}
         </div>
         <div class="fl">${u.open
           ? `<b>Nivel ${sk.level}</b><div class="bar">${Array.from({length:MAXLVL},(_,i)=>`<i class="${i<sk.level?"on":""}"></i>`).join("")}</div>`
@@ -767,6 +832,7 @@ function skillHTML(s){
     </div>
     <div class="tags">${(s.attrs||[]).map(a=>ATTRS[a]?ATTRS[a][1]:a).join(" · ")||"sin atributo"}</div>
     ${u.open ? `<div class="pips">${pips}</div>` : `<div class="lockmsg">Necesitas: ${u.missing.map(esc).join(" y ")}</div>`}
+    ${(() => { const h = u.open && hitoActual(s); return h ? `<div class="fh">${esc(h.texto)}</div>` : ""; })()}
     ${s.note ? `<div class="muted">${esc(s.note)}</div>` : ""}
     <div class="ctr">
       ${u.open ? `<button class="btn sm" data-act="setlvl" data-s="${s.id}" data-v="0">Reiniciar</button>` : ""}
@@ -875,6 +941,20 @@ function renderModOptions(){
   if(prev && sel.querySelector('option[value="'+prev+'"]')) sel.value = prev;
 }
 
+function hitosDe(sk){
+  const c = sk.cat && catSkill(sk.cat);
+  const h = (c && c.hitos) || null;
+  if(!h) return [];
+  return Object.keys(h).map(k => ({level:+k, texto:h[k]})).sort((a,b)=>a.level-b.level);
+}
+function hitoActual(sk){
+  const hs = hitosDe(sk);
+  if(!hs.length) return null;
+  const hechos = hs.filter(h => h.level <= (sk.level||0));
+  if(hechos.length) return {texto:hechos[hechos.length-1].texto, siguiente:false};
+  return {texto:hs[0].texto, siguiente:true};
+}
+
 function skillBonus(s, sc){
   sc = sc || attrScores();
   const list = (s.attrs||[]).filter(a => ATTRS[a]);
@@ -931,6 +1011,7 @@ document.addEventListener("click", ev => {
   if(act === "setlvl") return setLevel(b.dataset.s, +b.dataset.v);
   if(act === "addcat") return addFromCatalog(b.dataset.c);
   if(act === "test") return testForm();
+  if(act === "hitos") return hitosDialog(b.dataset.s);
   if(act === "togglevacias"){ showEmpty = !showEmpty; renderTree(); return; }
   if(act === "goexplore") return document.querySelector('nav button[data-view="explorar"]').click();
   if(act === "editskill") return skillForm(b.dataset.s);
@@ -975,6 +1056,8 @@ document.addEventListener("click", ev => {
 const dlg = document.getElementById("dlg");
 let onOk = null;
 function openDlg(title, bodyHTML, handler, okLabel){
+  const cancel = document.querySelector('#dlgForm button[value="cancel"]');
+  if(cancel) cancel.hidden = false;
   document.getElementById("dlgTitle").textContent = title;
   document.getElementById("dlgBody").innerHTML = bodyHTML;
   document.getElementById("dlgOk").textContent = okLabel || "Guardar";
@@ -1015,6 +1098,25 @@ document.addEventListener("click", ev => {
 const readReqs = () => [...document.querySelectorAll("#reqRows [data-req]")]
   .map(r => ({skill: r.querySelector(".reqSkill").value, level: Math.max(1, +r.querySelector(".reqLvl").value||1)}))
   .filter(q => q.skill);
+
+function hitosDialog(id){
+  const sk = findSkill(id);
+  if(!sk) return;
+  const hs = hitosDe(sk);
+  const u = unlockState(sk);
+  const cuerpo = `
+    <div class="muted">${(sk.attrs||[]).map(a=>ATTRS[a]?ATTRS[a][0]:a).join(" · ") || "sin atributo"}${
+      u.open ? " · nivel " + sk.level + " de " + MAXLVL : " · 🔒 requiere " + u.missing.map(esc).join(" y ")}</div>
+    ${sk.note ? `<p class="muted">${esc(sk.note)}</p>` : ""}
+    ${hs.length ? `<label>Qué significa cada nivel</label>` + hs.map(h =>
+        `<div class="hito ${h.level <= (sk.level||0) ? "on" : ""}">
+           <b>Nivel ${h.level}</b><span>${esc(h.texto)}</span>
+         </div>`).join("")
+      : `<p class="muted">Esta skill no tiene guía de niveles. Si la creaste tú, el nivel significa lo que tú quieras.</p>`}`;
+  openDlg(sk.name, cuerpo, () => {}, "Cerrar");
+  const cancel = document.querySelector('#dlgForm button[value="cancel"]');
+  if(cancel) cancel.hidden = true;
+}
 
 function skillForm(id, ramaId){
   const s = id ? findSkill(id) : null;

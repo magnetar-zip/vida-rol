@@ -29,24 +29,32 @@ salen tus atributos, tu nivel de personaje y lo que se te va desbloqueando.
 
 ## El catálogo
 
-Las skills explorables viven en [`catalogo.json`](catalogo.json), aparte del código: hoy
-son 219 repartidas en 11 ramas (idiomas, música, deporte y cuerpo, arte y creación,
-cocina, tecnología, casa y oficios, naturaleza y aire libre, dinero y trabajo, mente y
-bienestar, gente y comunicación).
+Las skills viven en [`catalogo.json`](catalogo.json), aparte del código: hoy son 115
+repartidas en 11 ramas (idiomas, música, deporte y cuerpo, arte y creación, cocina,
+tecnología, casa y oficios, naturaleza y aire libre, dinero y trabajo, mente y bienestar,
+gente y comunicación).
+
+La idea es **una skill por cosa**: Japonés, Guitarra, Cocina, Programación. Lo específico
+no son skills aparte, son **hitos**: la guía de qué significa cada nivel dentro de esa
+skill. Tocando una skill en tu ficha ves la guía completa.
 
 Para sumar una skill basta con editar ese archivo:
 
 ```json
-{ "id": "mu_violin", "name": "Violín", "attrs": ["DES"],
-  "requires": [{ "skill": "mu_partituras", "level": 3 }] }
+{ "id": "mu_arpa", "name": "Arpa", "attrs": ["DES"],
+  "requires": [{ "skill": "mu_lectura", "level": 3 }],
+  "hitos": { "3": "Sacas melodías simples", "6": "Piezas completas", "9": "Repertorio de concierto" } }
 ```
 
-- `id`: único en todo el archivo, es como se referencia desde `requires` y como queda
-  guardada en la partida de cada persona. Conviene no cambiarlo una vez publicado.
+- `id`: único en todo el archivo. Es como queda guardada la skill en la partida de cada
+  persona, así que conviene no cambiarlo una vez publicado. Si una skill se fusiona con
+  otra, se agrega la equivalencia vieja → nueva en `fusion` y las partidas existentes se
+  migran solas.
 - `attrs`: uno o varios de FUE, DES, CON, INT, SAB, CAR. Si pones dos, el nivel se
   reparte entre ambos.
+- `hitos`: opcional, nivel → qué significa. Se muestra el último alcanzado bajo el nombre.
 - `requires`: opcional, lista de `{skill, level}`. Se cumplen todos o la skill queda
-  bloqueada.
+  bloqueada. Conviene que sean pocos y amplios, no cadenas largas.
 
 Las preguntas del test inicial están en el mismo archivo, en `test`, y cada una apunta al
 `id` de una skill. Las respuestas y los niveles que dan salen de `escalas.dominio`.
