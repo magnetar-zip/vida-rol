@@ -145,20 +145,83 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 .quest .ch{font-size:10px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
 .quest p{margin:6px 0 8px;font-size:14px;color:#cdc2ad}
 
-.d20wrap{text-align:center;padding:10px 0}
-.d20{
-  width:132px;height:132px;margin:0 auto;display:grid;place-items:center;
-  font-size:46px;color:#2a1f08;
-  clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
-  background:linear-gradient(160deg,#e8c75a,#9a7a18 60%,#6d5510);
-  text-shadow:0 1px 0 #f3e2a8;
+.d20wrap{text-align:center;padding:4px 0 2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg2)}
+.seg button{flex:1;background:none;border:0;padding:9px 4px;font-size:13px;color:var(--dim)}
+.seg button.on{background:#241c10;color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold)}
+
+.stage{perspective:900px;perspective-origin:50% 42%;display:flex;justify-content:center;
+  align-items:center;gap:10px;min-height:252px}
+.dieslot{transform-style:preserve-3d;transition:opacity .5s ease,transform .5s ease}
+.dieunit{display:flex;flex-direction:column;align-items:center;transition:transform .4s ease}
+.stage.two .dieunit{transform:scale(.68)}
+.dieslot.dim{opacity:.34}
+.bounce{transform-style:preserve-3d}
+.bounce.drop{animation:bounce 1.9s cubic-bezier(.3,.7,.4,1)}
+@keyframes bounce{
+  0%{transform:translateY(-120px)}
+  20%{transform:translateY(0)}
+  21%{transform:translateY(0) scale(1.07,.9)}
+  26%{transform:translateY(-14px) scale(1)}
+  44%{transform:translateY(-58px)}
+  62%{transform:translateY(0) scale(1.05,.93)}
+  68%{transform:translateY(-6px) scale(1)}
+  82%{transform:translateY(-20px)}
+  100%{transform:translateY(0)}
 }
-.d20.rolling{animation:tumble .5s linear infinite}
-@keyframes tumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(.92)}100%{transform:rotate(360deg) scale(1)}}
-.d20.crit20{background:linear-gradient(160deg,#fff1b8,#e8c75a 50%,#c9a227);animation:critglow 1s ease 2}
-.d20.crit1{background:linear-gradient(160deg,#e08a7a,#9b2c22 60%,#5e1a14);color:#ffe7e2;animation:critshake .5s ease 2}
-@keyframes critglow{0%,100%{filter:drop-shadow(0 0 0 #e8c75a)}50%{filter:drop-shadow(0 0 26px #e8c75a)}}
+.ico{position:relative;width:128px;height:128px;transform-style:preserve-3d;
+  transform:rotateX(-52.62deg) rotateY(0deg);transition:transform 2.05s cubic-bezier(.17,.72,.24,1)}
+.ico .f{position:absolute;left:50%;top:50%;width:128px;height:110.85px;
+  margin-left:-64px;margin-top:-73.9px;transform-origin:64px 73.9px;
+  backface-visibility:hidden;
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  background:linear-gradient(168deg,#f4e3ab,#cfa829 52%,#8e6f12)}
+.ico .f.r1{filter:brightness(.88)}
+.ico .f.r2{filter:brightness(.74)}
+.ico .f.r3{filter:brightness(.62)}
+.ico .f .n{position:absolute;left:0;width:128px;top:73.9px;text-align:center;
+  font-size:31px;color:#2b2008;transform:translateY(-54%);text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.ico .f.flip .n{transform:translateY(-54%) rotate(180deg)}
+.ico.crit20 .f{background:linear-gradient(168deg,#fff7d6,#f0d484 48%,#c9a227)}
+.dieslot.crit20{animation:critglow 1.1s ease 2}
+.dieslot.crit1{animation:critshake .5s ease 2}
+.ico.crit1 .f{background:linear-gradient(168deg,#e8a192,#a33327 55%,#601a13)}
+.ico.crit1 .f .n{color:#ffe7e2;text-shadow:none}
+@keyframes critglow{0%,100%{filter:drop-shadow(0 0 0 #e8c75a)}50%{filter:drop-shadow(0 0 30px #e8c75a)}}
 @keyframes critshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px) rotate(-5deg)}60%{transform:translateX(9px) rotate(5deg)}}
+.dtag{font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-top:66px}
+.dtag:empty{display:none}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:4px 0 8px}
+.pbtn{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:7px 0;font-size:22px;line-height:1}
+.pbtn.on{border-color:var(--gold2);background:#241c10;box-shadow:0 0 0 1px var(--gold)}
+
+.fanfare[hidden]{display:none}
+.fanfare{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px;
+  background:radial-gradient(circle at 50% 38%,#2a1e0bf2,#07050366 70%,#050403fa)}
+.fanfare.go .fcard{animation:fpop .5s cubic-bezier(.2,1.5,.4,1)}
+.fanfare.go .rays{animation:spin 26s linear infinite}
+.rays{position:absolute;inset:-40%;pointer-events:none;opacity:.5;
+  background:repeating-conic-gradient(from 0deg at 50% 50%, #e8c75a22 0deg 5deg, transparent 5deg 16deg);
+  mask-image:radial-gradient(circle,#000 10%,transparent 62%);
+  -webkit-mask-image:radial-gradient(circle,#000 10%,transparent 62%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fpop{from{opacity:0;transform:scale(.82) translateY(16px)}to{opacity:1;transform:none}}
+.fcard{position:relative;max-width:420px;width:100%;text-align:center;
+  border:1px solid var(--gold);border-radius:14px;padding:22px 20px 18px;
+  background:linear-gradient(#20180f,#120d08)}
+.fcard .fe{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.fcard .fname{font-size:27px;color:var(--ink);margin:6px 0 10px;line-height:1.2}
+.fcard .fbig{width:92px;height:92px;margin:0 auto;display:grid;place-items:center;
+  transform:rotate(45deg);border:1px solid var(--gold2);border-radius:10px;
+  background:radial-gradient(circle at 34% 28%,#3f300f,#15100a);box-shadow:0 0 34px #c9a22755}
+.fcard .fbig span{transform:rotate(-45deg);font-size:40px;color:var(--gold2);line-height:1}
+.fcard .fnl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-top:10px}
+.fcard .fhito{font-size:15px;color:var(--gold2);font-style:italic;margin-top:8px}
+.fcard .ftale{font-size:14px;color:#cdc2ad;font-style:italic;margin:12px 0 4px}
+.fcard .fsub{font-size:13px;color:var(--gold2);margin-top:8px}
+.fcard .row{margin-top:16px}
+.fcard .row .btn{flex:1}
 .flash{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0}
 .flash.go{animation:fl .9s ease}
 @keyframes fl{0%{opacity:.55}100%{opacity:0}}
@@ -267,6 +330,7 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
     <div class="card tight">
       <h2>Datos</h2>
       <div class="row">
+        <button class="btn sm" id="bSound">Sonido</button>
         <button class="btn sm" data-act="test">Rehacer el test</button>
         <button class="btn sm" id="bExport">Exportar copia</button>
         <button class="btn sm" id="bImport">Importar copia</button>
@@ -326,8 +390,18 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
       </select>
       <label for="dMod">Con qué lo intentas</label>
       <select id="dMod"></select>
+      <label>Cómo tiras</label>
+      <div class="seg" id="dAdv">
+        <button type="button" data-v="dis">Desventaja</button>
+        <button type="button" data-v="nor" class="on">Normal</button>
+        <button type="button" data-v="adv">Ventaja</button>
+      </div>
+      <p class="muted" id="dAdvHint" style="margin:6px 0 0">Un dado y lo que salga.</p>
       <div class="d20wrap">
-        <div class="d20" id="d20">20</div>
+        <div class="stage" id="dStage">
+          <div class="dieunit"><div class="dieslot" id="slotA"><div class="bounce"><div class="ico" id="icoA"></div></div></div><div class="dtag" id="tagA"></div></div>
+          <div class="dieunit" id="unitB" hidden><div class="dieslot" id="slotB"><div class="bounce"><div class="ico" id="icoB"></div></div></div><div class="dtag" id="tagB"></div></div>
+        </div>
         <div class="verdict" id="dVerdict"></div>
         <div class="calc" id="dCalc"></div>
       </div>
@@ -358,6 +432,23 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
   <button data-view="diario"><span class="ic">📖</span><span class="lb">Crónica</span></button>
 </nav>
 
+<div class="fanfare" id="fanfare" hidden>
+  <div class="rays"></div>
+  <div class="fcard">
+    <div class="fe">Subida de nivel</div>
+    <div class="fname" id="faSkill">—</div>
+    <div class="fbig"><span id="faLvl">1</span></div>
+    <div class="fnl">Nivel</div>
+    <div class="fhito" id="faHito"></div>
+    <div class="ftale" id="faTale"></div>
+    <div class="fsub" id="faSub" hidden></div>
+    <div class="row">
+      <button class="btn" id="faShare">Compartir</button>
+      <button class="btn gold" id="faClose">Seguir</button>
+    </div>
+  </div>
+</div>
+
 <div class="flash" id="flash"></div>
 <div id="toasts"></div>
 
@@ -384,7 +475,35 @@ const ATTRS = {
 };
 const uid = p => p + Math.random().toString(36).slice(2,8);
 const charName = () => (st.char.name||"").trim() || "Tu personaje";
-const charClass = () => (st.char.clase||"").trim() || "Sin clase todavía";
+/* título por rama: el sustantivo viene de la rama más alta y el adjetivo de la segunda */
+const TITULOS = {
+  idiomas:["Lingüista","políglota"], musica:["Bardo","de buen oído"],
+  cuerpo:["Atleta","de acero"], creacion:["Artífice","de taller"],
+  cocina:["Chef","de fogón"], tecnica:["Tecnomante","de circuitos"],
+  diaria:["Manitas","de oficio"], cielo:["Naturalista","de intemperie"],
+  dinero:["Mercader","de buen trato"], mente:["Asceta","de mente clara"],
+  social:["Portavoz","de palabra fácil"]
+};
+function claseAuto(){
+  const peso = {};
+  st.ramas.forEach(r => {
+    const t = r.skills.reduce((a,x)=>a+(x.level||0), 0);
+    if(t > 0 && TITULOS[r.cat]) peso[r.cat] = (peso[r.cat]||0) + t;
+  });
+  const orden = Object.entries(peso).sort((a,b)=>b[1]-a[1]);
+  if(!orden.length) return "";
+  const lvl = charLevel();
+  let base = TITULOS[orden[0][0]][0];
+  const adj = orden[1] && orden[1][1] >= 3 ? " " + TITULOS[orden[1][0]][1] : "";
+  if(lvl <= 2) return "Aprendiz de " + base.toLowerCase() + adj;
+  if(lvl >= 10) return "Gran " + base.toLowerCase() + adj;
+  return base + adj;
+}
+function charClass(){
+  const manual = (st.char.clase||"").trim();
+  if(!st.char.auto) return manual || "Sin clase todavía";
+  return claseAuto() || manual || "Sin clase todavía";
+}
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* nombres del árbol original, para enlazarlos con el catálogo */
@@ -400,7 +519,8 @@ const ALIAS = {
 function seed(){
   const R = (id, cat, icon, name) => ({id, cat, icon, name, skills:[]});
   return {
-    char:{name:"", clase:"", portrait:"🧙", concept:""},
+    char:{name:"", clase:"", portrait:"🧙", concept:"", auto:true},
+    opts:{sound:true},
     ramas:[
       R("r_idi","idiomas","🗣️","Idiomas"),
       R("r_mus","musica","🎵","Música"),
@@ -432,6 +552,10 @@ function load(){
     d.seen.attrs = d.seen.attrs||{};
     d.seen.lvl = d.seen.lvl||0;
     d.seen.test = !!d.seen.test;
+    d.char = d.char || {};
+    if(d.char.auto === undefined) d.char.auto = !(d.char.clase||"").trim();
+    d.opts = d.opts || {};
+    if(d.opts.sound === undefined) d.opts.sound = true;
     return d;
   }catch(e){ return seed(); }
 }
@@ -656,7 +780,9 @@ function chronicle(kind, text){
   toast(kind, text);
   save();
 }
+let sinAviso = false;
 function toast(kind, text){
+  if(sinAviso) return;
   const el = document.createElement("div");
   el.className = "toast";
   el.innerHTML = "<b></b><span></span>";
@@ -683,6 +809,12 @@ function checkMilestones(){
     }
     st.seen.attrs[k] = sc[k];
   });
+  if(st.char.auto){
+    const cl = claseAuto();
+    if(cl && st.seen.clase && cl !== st.seen.clase && !quiet)
+      chronicle("Clase", 'Lo que practicas te va dando forma: ahora el máster te presenta como "' + cl + '".');
+    if(cl) st.seen.clase = cl;
+  }
   allSkills().forEach(s => {
     if(!(s.requires||[]).length) return;
     const open = unlockState(s).open;
@@ -695,6 +827,176 @@ function checkMilestones(){
     }
   });
   save();
+}
+
+/* ---------- sonido ---------- */
+let actx = null;
+function audio(){
+  if(!st.opts.sound) return null;
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    actx = actx || new AC();
+    if(actx.state === "suspended") actx.resume();
+    return actx;
+  }catch(e){ return null; }
+}
+function tono(a, t, freq, dur, vol, tipo){
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = tipo || "triangle";
+  o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function golpe(a, t, vol, brillo){
+  const n = a.createBufferSource(), len = Math.floor(a.sampleRate * 0.09);
+  const buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  for(let i=0;i<len;i++) ch[i] = (Math.random()*2-1) * Math.pow(1 - i/len, 3);
+  n.buffer = buf;
+  const f = a.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = brillo || 2300; f.Q.value = 1.1;
+  const g = a.createGain(); g.gain.value = vol;
+  n.connect(f).connect(g).connect(a.destination);
+  n.start(t);
+}
+function sonarFanfarria(){
+  const a = audio(); if(!a) return;
+  const t = a.currentTime + 0.02;
+  [[523.25,0],[659.25,0.11],[783.99,0.22],[1046.5,0.34]].forEach(([f,d]) => {
+    tono(a, t+d, f, d === 0.34 ? 1.1 : 0.3, 0.17, "triangle");
+    tono(a, t+d, f/2, d === 0.34 ? 1.1 : 0.3, 0.07, "sine");
+  });
+  tono(a, t+0.34, 1318.5, 1.0, 0.07, "sine");
+}
+function sonarDado(){
+  const a = audio(); if(!a) return;
+  const t = a.currentTime;
+  [[0.00,0.26,2600],[0.42,0.20,2100],[0.95,0.16,1800],[1.32,0.12,2400],[1.62,0.09,1900],[1.84,0.06,1600]]
+    .forEach(([d,v,b]) => golpe(a, t+d, v, b));
+}
+function sonarCrit(ok){
+  const a = audio(); if(!a) return;
+  const t = a.currentTime + 0.02;
+  if(ok) [[783.99,0],[1046.5,0.09],[1318.5,0.18]].forEach(([f,d]) => tono(a, t+d, f, 0.5, 0.16, "triangle"));
+  else { tono(a, t, 196, 0.5, 0.15, "sawtooth"); tono(a, t+0.08, 146.8, 0.6, 0.12, "sawtooth"); }
+}
+
+/* ---------- fanfarria de subida de nivel ---------- */
+let tarjeta = null;
+function fanfarria(info){
+  tarjeta = info;
+  const f = document.getElementById("fanfare");
+  document.getElementById("faSkill").textContent = info.skill;
+  document.getElementById("faLvl").textContent = info.level;
+  const h = document.getElementById("faHito");
+  h.textContent = info.hito || ""; h.hidden = !info.hito;
+  document.getElementById("faTale").textContent = info.tale || "";
+  const sub = document.getElementById("faSub");
+  sub.textContent = info.sub || ""; sub.hidden = !info.sub;
+  f.hidden = false;
+  f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+  sonarFanfarria();
+  if(navigator.vibrate) navigator.vibrate([16,50,16,50,140]);
+}
+function cerrarFanfarria(){
+  const f = document.getElementById("fanfare");
+  f.classList.remove("go"); f.hidden = true;
+}
+document.getElementById("faClose").onclick = cerrarFanfarria;
+document.getElementById("fanfare").addEventListener("click", ev => {
+  if(ev.target.id === "fanfare") cerrarFanfarria();
+});
+document.addEventListener("keydown", ev => {
+  if(ev.key === "Escape" && !document.getElementById("fanfare").hidden) cerrarFanfarria();
+});
+document.getElementById("faShare").onclick = () => { if(tarjeta) compartirTarjeta(tarjeta); };
+
+function envolver(g, texto, ancho){
+  const palabras = String(texto).split(/\s+/);
+  const lineas = []; let linea = "";
+  palabras.forEach(w => {
+    const prueba = linea ? linea + " " + w : w;
+    if(g.measureText(prueba).width > ancho && linea){ lineas.push(linea); linea = w; }
+    else linea = prueba;
+  });
+  if(linea) lineas.push(linea);
+  return lineas;
+}
+function dibujarTarjeta(info){
+  const W = 1080, H = 1350;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const fondo = g.createLinearGradient(0, 0, 0, H);
+  fondo.addColorStop(0, "#1b140a"); fondo.addColorStop(1, "#0a0704");
+  g.fillStyle = fondo; g.fillRect(0, 0, W, H);
+  const halo = g.createRadialGradient(W/2, 470, 20, W/2, 470, 640);
+  halo.addColorStop(0, "rgba(232,199,90,.26)"); halo.addColorStop(1, "rgba(232,199,90,0)");
+  g.fillStyle = halo; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#c9a227"; g.lineWidth = 4; g.strokeRect(42, 42, W-84, H-84);
+  g.strokeStyle = "rgba(201,162,39,.38)"; g.lineWidth = 2; g.strokeRect(62, 62, W-124, H-124);
+
+  const cx = W/2;
+  const serif = '"Iowan Old Style",Palatino,Georgia,serif';
+  g.textAlign = "center";
+  g.fillStyle = "#c9a227"; g.font = "28px " + serif;
+  g.fillText("S U B I D A   D E   N I V E L", cx, 160);
+  g.font = "120px serif";
+  g.fillText(info.portrait || "🧙", cx, 320);
+
+  g.fillStyle = "#e8dfcf"; g.font = "60px " + serif;
+  let y = 440;
+  envolver(g, info.skill, W - 220).forEach(l => { g.fillText(l, cx, y); y += 70; });
+
+  y += 18;
+  g.save();
+  g.translate(cx, y + 86); g.rotate(Math.PI/4);
+  g.strokeStyle = "#e8c75a"; g.lineWidth = 3; g.strokeRect(-86, -86, 172, 172);
+  g.restore();
+  g.fillStyle = "#e8c75a"; g.font = "104px " + serif;
+  g.fillText(String(info.level), cx, y + 124);
+  g.fillStyle = "#9c8f7a"; g.font = "24px " + serif;
+  g.fillText("N I V E L   D E   1 0", cx, y + 210);
+  y += 300;
+
+  if(info.hito){
+    g.fillStyle = "#e8c75a"; g.font = "italic 38px " + serif;
+    envolver(g, info.hito, W - 240).forEach(l => { g.fillText(l, cx, y); y += 50; });
+    y += 20;
+  }
+  g.fillStyle = "#cdc2ad"; g.font = "italic 32px " + serif;
+  envolver(g, info.tale || "", W - 240).forEach(l => { g.fillText(l, cx, y); y += 46; });
+
+  g.fillStyle = "#e8dfcf"; g.font = "36px " + serif;
+  g.fillText(info.name, cx, H - 180);
+  g.fillStyle = "#9c8f7a"; g.font = "26px " + serif;
+  g.fillText(info.clase, cx, H - 136);
+  g.fillStyle = "#6b5f4d"; g.font = "22px " + serif;
+  g.fillText("Crónica · " + new Date().toLocaleDateString("es-CL", {day:"numeric", month:"long", year:"numeric"}), cx, H - 86);
+  return c;
+}
+function compartirTarjeta(info){
+  const datos = Object.assign({
+    portrait: st.char.portrait || "🧙", name: charName(), clase: charClass()
+  }, info);
+  let c;
+  try{ c = dibujarTarjeta(datos); }
+  catch(e){ toast("Aviso", "No se pudo armar la tarjeta en este navegador."); return; }
+  c.toBlob(async b => {
+    if(!b){ toast("Aviso", "No se pudo armar la tarjeta."); return; }
+    const nombre = "vida-rol-nivel-" + info.level + ".png";
+    const file = new File([b], nombre, {type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file], text: info.skill + " · nivel " + info.level}); return; }
+      catch(e){ if(e && e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = nombre; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+    toast("Tarjeta", "Se descargó la imagen para que la compartas.");
+  }, "image/png");
 }
 
 /* ---------- render ---------- */
@@ -969,7 +1271,7 @@ function renderRolls(){
   el.innerHTML = st.rolls.slice(0,8).map(r => `
     <div style="padding:7px 0;border-top:1px solid var(--line)">
       <div style="color:var(--ink);font-size:14px">${esc(r.decision||"Sin anotar")}</div>
-      <div class="muted">${r.die}${r.mod>=0?"+":""}${r.mod} = ${r.total} contra CD ${r.dc} · <span style="color:${r.win?"var(--gold2)":"#e49b90"}">${esc(r.label)}</span></div>
+      <div class="muted">${r.die}${r.mod>=0?"+":""}${r.mod} = ${r.total} contra CD ${r.dc}${r.mode&&r.mode!=="nor"?" · "+(r.mode==="adv"?"con ventaja":"con desventaja")+" (descartado "+r.other+")":""} · <span style="color:${r.win?"var(--gold2)":"#e49b90"}">${esc(r.label)}</span></div>
     </div>`).join("");
 }
 
@@ -997,11 +1299,33 @@ function setLevel(id, v){
   const s = findSkill(id);
   if(!s) return;
   const before = s.level||0;
+  const lvlAntes = charLevel();
   const next = (before === v) ? v-1 : v;
+  const abiertasAntes = st.seen.unlocked.slice();
   setLevelRaw(id, next);
   const now = findSkill(id).level;
-  if(now > before) chronicle("Nivel", speak(V_LEVEL, {s:s.name, n:now, p:st.char.name||"El personaje"}));
+  const hayFanfarria = now > before && !quiet;
+  sinAviso = hayFanfarria;
+  let relato = "";
+  if(now > before){
+    relato = speak(V_LEVEL, {s:s.name, n:now, p:st.char.name||"El personaje"});
+    chronicle("Nivel", relato);
+  }
   save(); renderAll(); checkMilestones(); renderFicha();
+  sinAviso = false;
+  if(hayFanfarria){
+    const h = hitoActual(findSkill(id));
+    const nuevas = st.seen.unlocked.filter(x => !abiertasAntes.includes(x))
+      .map(x => { const t = findSkill(x); return t ? t.name : ""; }).filter(Boolean);
+    const partes = [];
+    if(charLevel() > lvlAntes) partes.push("Subes al nivel " + charLevel() + " de personaje.");
+    if(nuevas.length) partes.push("Se abre: " + nuevas.join(", ") + ".");
+    fanfarria({
+      skill: s.name, level: now, tale: relato,
+      hito: h && !h.siguiente ? h.texto : "",
+      sub: partes.join(" ")
+    });
+  }
 }
 
 document.addEventListener("click", ev => {
@@ -1264,29 +1588,52 @@ function testForm(){
 }
 
 /* ---------- personaje y datos ---------- */
+const RETRATOS = ["🧙","🧝","🧚","🧛","🦉","🐺","🦊","🐉","🦅","🦌","🐝","🌙","⭐","🔥","🌿","🍄","⚔️","🛡️","🏹","🎻","🎸","🎨","📚","🔭","🧪","⚙️","🧭","🍳","🧗","🎲","🪶","💠"];
 document.getElementById("bEditChar").onclick = () => {
+  const auto = claseAuto();
   openDlg("Personaje", `
     <label for="cName">Nombre</label>
     <input type="text" id="cName" value="${esc(st.char.name)}">
-    <label for="cClass">Clase</label>
-    <input type="text" id="cClass" value="${esc(st.char.clase)}" list="clases">
+    <label>Retrato</label>
+    <div class="pgrid" id="pGrid">${RETRATOS.map(e =>
+      `<button type="button" class="pbtn ${e===st.char.portrait?"on":""}" data-p="${e}">${e}</button>`).join("")}</div>
+    <input type="text" id="cPortrait" value="${esc(st.char.portrait)}" maxlength="4" placeholder="o escribe el tuyo">
+    <label class="chk" style="margin-top:12px"><input type="checkbox" id="cAuto" ${st.char.auto?"checked":""}> Que la clase salga sola de mis skills</label>
+    <p class="muted" style="margin:4px 0 0">${auto ? "Ahora mismo serías: " + esc(auto) : "Todavía no hay skills con nivel para calcularla."}</p>
+    <label for="cClass">Clase propia</label>
+    <input type="text" id="cClass" value="${esc(st.char.clase)}" list="clases" placeholder="Erudito errante">
     <datalist id="clases">
       <option>Erudito errante</option><option>Bardo de garaje</option><option>Explorador urbano</option>
       <option>Artífice doméstico</option><option>Druida de balcón</option><option>Monje de rutina</option>
       <option>Cronista</option>
     </datalist>
-    <label for="cPortrait">Ícono</label>
-    <input type="text" id="cPortrait" value="${esc(st.char.portrait)}" maxlength="4">
     <label for="cConcept">Concepto</label>
     <textarea id="cConcept">${esc(st.char.concept)}</textarea>
   `, () => {
     st.char.name = val("cName").trim();
     st.char.clase = val("cClass").trim();
+    st.char.auto = document.getElementById("cAuto").checked;
     st.char.portrait = val("cPortrait").trim() || "🧙";
     st.char.concept = val("cConcept").trim();
+    st.seen.clase = st.char.auto ? claseAuto() : "";
     save(); renderHeader(); renderFicha();
   });
 };
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".pbtn");
+  if(!b) return;
+  document.querySelectorAll(".pbtn").forEach(x => x.classList.toggle("on", x === b));
+  const campo = document.getElementById("cPortrait");
+  if(campo) campo.value = b.dataset.p;
+});
+document.getElementById("bSound").onclick = () => {
+  st.opts.sound = !st.opts.sound;
+  save(); renderSound();
+  if(st.opts.sound) sonarFanfarria();
+};
+function renderSound(){
+  document.getElementById("bSound").textContent = st.opts.sound ? "Sonido: sí" : "Sonido: no";
+}
 document.getElementById("bAddBranch").onclick = () => branchForm(null);
 document.getElementById("bEditTree").onclick = () => { editMode = !editMode; renderTree(); };
 document.getElementById("bAddQuest").onclick = () => questForm(null);
@@ -1297,11 +1644,55 @@ document.getElementById("bClearLog").onclick = () => {
 };
 
 /* ---------- dado ---------- */
+/* 20 caras: cuatro anillos de 5, con el ángulo polar y el azimut de cada normal */
+const ICO = (() => {
+  const anillos = [[37.3774,0,0],[79.1877,0,180],[100.8123,36,0],[142.6226,36,180]];
+  const caras = [];
+  anillos.forEach((d, ring) => {
+    for(let k=0;k<5;k++) caras.push({t:d[0], a:d[1]+72*k, sp:d[2], ring, k});
+  });
+  const en = (ring, k) => caras.find(f => f.ring === ring && f.k === ((k%5)+5)%5);
+  for(let k=0;k<5;k++){
+    en(0,k).n = k+1;   en(3,k+2).n = 20-k;
+    en(1,k).n = k+6;   en(2,k+2).n = 15-k;
+  }
+  return caras;
+})();
+const R_ICO = 96.74;
+function armarDado(el){
+  el.innerHTML = ICO.map(f =>
+    `<div class="f r${f.ring}${f.sp?" flip":""}" style="transform:rotateY(${f.a}deg) rotateX(${90-f.t}deg) translateZ(${R_ICO}px) rotateZ(${f.sp}deg)"><span class="n">${f.n}</span></div>`
+  ).join("");
+}
+let vueltas = 0;
+function girarA(el, n){
+  const f = ICO.find(x => x.n === n) || ICO[0];
+  vueltas += 3;
+  el.style.transform = `rotateX(${f.t - 90 - 360*vueltas}deg) rotateY(${-f.a - 360*vueltas}deg)`;
+}
+armarDado(document.getElementById("icoA"));
+armarDado(document.getElementById("icoB"));
+
+const PISTA = {
+  nor: "Un dado y lo que salga.",
+  adv: "Dos dados y te quedas con el más alto.",
+  dis: "Dos dados y te quedas con el más bajo."
+};
+let modo = "nor";
+document.getElementById("dAdv").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-v]");
+  if(!b || rolling) return;
+  modo = b.dataset.v;
+  ev.currentTarget.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("dAdvHint").textContent = PISTA[modo];
+});
+
+const r20 = () => 1 + Math.floor(Math.random()*20);
 let rolling = false;
 document.getElementById("bRoll").onclick = () => {
   if(rolling) return;
   rolling = true;
-  const die = document.getElementById("d20");
+  const dos = modo !== "nor";
   const dc = +val("dDC");
   const sel = val("dMod");
   const sc = attrScores();
@@ -1311,38 +1702,61 @@ document.getElementById("bRoll").onclick = () => {
     mod = modOf(sc[k]);
     detail = `${ATTRS[k][0]} ${sc[k]} (${fmt(mod)})`;
   }else if(sel.startsWith("s:")){
-    const s = findSkill(sel.slice(2));
-    if(s){
-      const b = skillBonus(s, sc);
+    const sk = findSkill(sel.slice(2));
+    if(sk){
+      const b = skillBonus(sk, sc);
       mod = b.total;
-      detail = `${s.name}: competencia ${fmt(b.prof)} + ${b.attr?ATTRS[b.attr][0]:"atributo"} ${fmt(b.attrMod)}`;
+      detail = `${sk.name}: competencia ${fmt(b.prof)} + ${b.attr?ATTRS[b.attr][0]:"atributo"} ${fmt(b.attrMod)}`;
     }
   }
-  const d = 1 + Math.floor(Math.random()*20);
-  die.className = "d20 rolling";
+  const d1 = r20(), d2 = dos ? r20() : null;
+  const quedaA = !dos || (modo === "adv" ? d1 >= d2 : d1 <= d2);
+  const d = dos ? (quedaA ? d1 : d2) : d1;
+  const otro = dos ? (quedaA ? d2 : d1) : null;
+
+  const stage = document.getElementById("dStage");
+  const slotA = document.getElementById("slotA"), slotB = document.getElementById("slotB");
+  stage.classList.toggle("two", dos);
+  document.getElementById("unitB").hidden = !dos;
+  [slotA, slotB].forEach(x => x.classList.remove("dim","crit20","crit1"));
+  document.getElementById("tagA").textContent = "";
+  document.getElementById("tagB").textContent = "";
+  document.getElementById("icoA").className = "ico";
+  document.getElementById("icoB").className = "ico";
   document.getElementById("dVerdict").textContent = "";
   document.getElementById("dCalc").textContent = "";
-  let ticks = 0;
-  const spin = setInterval(() => {
-    die.textContent = 1 + Math.floor(Math.random()*20);
-    if(++ticks > 16){
-      clearInterval(spin);
-      settle(d, mod, dc, detail, die);
-      rolling = false;
+
+  [slotA, slotB].forEach(x => {
+    const b = x.querySelector(".bounce");
+    b.classList.remove("drop"); void b.offsetWidth; b.classList.add("drop");
+  });
+  girarA(document.getElementById("icoA"), d1);
+  if(dos) girarA(document.getElementById("icoB"), d2);
+  sonarDado();
+
+  setTimeout(() => {
+    if(dos){
+      const pierde = quedaA ? slotB : slotA;
+      pierde.classList.add("dim");
+      document.getElementById(quedaA ? "tagA" : "tagB").textContent = "se queda";
+      document.getElementById(quedaA ? "tagB" : "tagA").textContent = "descartado";
     }
-  }, 55);
+    settle(d, mod, dc, detail, quedaA ? slotA : slotB, otro);
+    rolling = false;
+  }, 2150);
 };
 
-function settle(d, mod, dc, detail, die){
+function settle(d, mod, dc, detail, slot, otro){
   const total = d + mod;
   const crit = d === 20, fumble = d === 1;
   const win = crit || (!fumble && total >= dc);
-  die.className = "d20" + (crit?" crit20":fumble?" crit1":"");
-  die.textContent = d;
   if(crit || fumble){
+    slot.classList.add(crit ? "crit20" : "crit1");
+    slot.querySelector(".ico").classList.add(crit ? "crit20" : "crit1");
     const f = document.getElementById("flash");
     f.style.background = crit ? "radial-gradient(circle,#e8c75a55,transparent 70%)" : "radial-gradient(circle,#9b2c2266,transparent 70%)";
     f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+    sonarCrit(crit);
     if(navigator.vibrate) navigator.vibrate(crit?[30,40,80]:[120]);
   }
   const label = crit ? "¡Éxito crítico!" : fumble ? "Pifia" : win ? "Éxito" : "Fallo";
@@ -1351,7 +1765,7 @@ function settle(d, mod, dc, detail, die){
   document.getElementById("dCalc").textContent =
     `${d} ${fmt(mod)} = ${total} contra CD ${dc}` + (detail ? " · " + detail : "");
   const decision = val("dDecision").trim();
-  st.rolls.unshift({id:uid("t"), when:Date.now(), decision, die:d, mod, total, dc, win, label});
+  st.rolls.unshift({id:uid("t"), when:Date.now(), decision, die:d, mod, total, dc, win, label, mode:modo, other:otro});
   st.rolls = st.rolls.slice(0,40);
   save(); renderRolls();
   if(crit || fumble){
@@ -1384,7 +1798,10 @@ document.getElementById("fileIn").onchange = ev => {
       st.log = st.log||[]; st.rolls = st.rolls||[];
       st.seen = st.seen||{lvl:0, attrs:{}, unlocked:[], test:false};
       st.seen.unlocked = st.seen.unlocked||[]; st.seen.attrs = st.seen.attrs||{};
-      linkCatalog(); save(); renderAll();
+      st.char = st.char||{};
+      if(st.char.auto === undefined) st.char.auto = !(st.char.clase||"").trim();
+      st.opts = st.opts||{}; if(st.opts.sound === undefined) st.opts.sound = true;
+      linkCatalog(); save(); renderAll(); renderSound();
       toast("Datos", "Copia importada.");
     }catch(e){ alert("Ese archivo no es una copia válida."); }
   };
@@ -1406,6 +1823,8 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 
 /* ---------- arranque ---------- */
 renderAll();
+renderSound();
+if(st.char.auto && !st.seen.clase) st.seen.clase = claseAuto();
 st.seen.lvl = st.seen.lvl || charLevel();
 if(!Object.keys(st.seen.attrs).length){
   const sc = attrScores(); Object.keys(sc).forEach(k => st.seen.attrs[k] = sc[k]);

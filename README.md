@@ -13,7 +13,11 @@ salen tus atributos, tu nivel de personaje y lo que se te va desbloqueando.
 - **Test inicial**: unas preguntas por rama para partir con lo que ya sabes en vez de
   empezar todo en cero. Lo que declaras que manejas sube también sus pasos previos al
   mínimo necesario, así queda desbloqueado de entrada. Se puede rehacer cuando quieras.
-- **Ficha**: nombre, clase, concepto e ícono, todo editable.
+- **Ficha**: nombre, concepto y retrato, elegido de una grilla o escrito a mano.
+- **Clase**: sale sola de tus skills. El sustantivo lo pone tu rama más fuerte y el
+  adjetivo la segunda, así que un músico que programa queda como "Bardo de circuitos".
+  Cambia cuando cambias tú, y la crónica lo anota. Si prefieres una clase inventada,
+  se destilda la opción en la ficha y queda la tuya.
 - **Atributos**: Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma.
   No se editan a mano: salen de los niveles de tus skills. Base 8, y cada 2 puntos de
   aprendizaje en skills de ese atributo suman 1, hasta 20.
@@ -22,10 +26,16 @@ salen tus atributos, tu nivel de personaje y lo que se te va desbloqueando.
   depende de otra skill, esa se suma sola. También puedes crear una skill propia,
   eligiendo qué atributos te sube y de qué depende.
 - **Misiones**: tus metas grandes, agrupadas por capítulo.
+- **Subida de nivel**: cuando subes una skill, la pantalla se detiene con una fanfarria:
+  el hito que acabas de alcanzar, lo que narra el máster, lo que se desbloqueó, y un
+  botón para compartir la tarjeta como imagen.
 - **Dado d20**: para decisiones sin peso. Escribes la decisión, eliges dificultad y con
   qué la intentas (un atributo o una skill, que suma competencia + modificador).
-  Crítico en 20 y pifia en 1, con animación.
+  Es un d20 de verdad, un icosaedro que rueda y rebota hasta quedar con la cara arriba.
+  Se puede tirar con ventaja o desventaja: caen dos dados y se queda el más alto o el
+  más bajo. Crítico en 20 y pifia en 1, con destello y vibración.
 - **Crónica**: el máster narra cada subida de nivel, desbloqueo, misión cumplida y crítico.
+- **Sonido**: la fanfarria y los dados suenan. Se apaga desde la tarjeta Datos de la ficha.
 
 ## El catálogo
 
