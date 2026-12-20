@@ -101,6 +101,28 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 .skill .lockmsg{font-size:11px;color:#c08b4a;margin-top:4px}
 .skill .ctr{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
 
+.sheet{padding:6px 14px 16px}
+.orn{display:flex;align-items:center;gap:10px;margin:18px 0 6px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.orn span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
+.orn span::before{content:"◆ ";opacity:.65}
+.orn span::after{content:" ◆";opacity:.65}
+.feat{display:flex;gap:11px;align-items:center;padding:9px 0;border-top:1px solid #2b2318}
+.feat + .orn{margin-top:22px}
+.orn + .feat{border-top:0}
+.feat .fi{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--gold);
+  background:radial-gradient(circle at 30% 25%,#3a2d18,#16110c);display:grid;place-items:center;font-size:16px}
+.feat .fw{min-width:0;flex:1}
+.feat .fn{font-size:15px;line-height:1.25}
+.feat .fa{font-size:10px;color:var(--dim);letter-spacing:.07em;text-transform:uppercase}
+.feat .fl{text-align:right;white-space:nowrap}
+.feat .fl b{color:var(--gold2);font-size:12px;font-weight:normal;letter-spacing:.06em}
+.bar{display:flex;gap:3px;margin-top:4px;justify-content:flex-end}
+.bar i{width:7px;height:7px;background:#2b2418;border:1px solid #3a2f21;transform:rotate(45deg)}
+.bar i.on{background:linear-gradient(#e8c75a,#a8831c);border-color:var(--gold2)}
+.feat.lock{opacity:.5}
+.feat.lock .fa{color:#c08b4a;text-transform:none;letter-spacing:0;font-size:11px}
+
 .cat{border-top:1px solid var(--line);padding:10px 2px;display:flex;gap:10px;align-items:flex-start}
 .cat:first-child{border-top:0}
 .cat .info{flex:1;min-width:0}
@@ -248,8 +270,11 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
   <!-- ======== SKILLS ======== -->
   <section class="view" id="v-skills">
     <div class="card tight">
-      <h2>Tu árbol <button class="btn sm act gold" id="bAddBranch">+ Rama</button></h2>
-      <p class="muted" style="margin:0">Pon el nivel que sientas que tienes, de 0 a 10. Las bloqueadas se abren al cumplir sus requisitos. Para sumar más, ve a Explorar.</p>
+      <h2>Tus skills
+        <button class="btn sm act" id="bEditTree">Editar</button>
+        <button class="btn sm gold" id="bAddBranch" hidden>+ Rama</button>
+      </h2>
+      <p class="muted" style="margin:0" id="treeHint"></p>
     </div>
     <div id="treeWrap"></div>
   </section>
@@ -654,8 +679,49 @@ function renderFicha(){
     ${top.length ? "<hr class='rule'>" + top.map(s=>`<div style="display:flex;gap:8px"><span>${esc(s.name)}</span><span style="margin-left:auto;color:var(--gold2)">nivel ${s.level}</span></div>`).join("") : ""}`;
 }
 
-let treeDrawn = false, showEmpty = false;
+let treeDrawn = false, showEmpty = false, editMode = false;
+
+function sheetHTML(){
+  const ramas = st.ramas.filter(r => r.skills.length);
+  if(!ramas.length) return `<div class="card call">
+      <h2>Tu árbol está vacío</h2>
+      <p class="muted" style="margin:0 0 10px">Haz el test inicial para partir con lo que ya sabes, o busca en el catálogo las skills que te interesen.</p>
+      <div class="row">
+        <button class="btn gold" data-act="test">Test inicial</button>
+        <button class="btn" data-act="goexplore">Explorar skills</button>
+      </div>
+    </div>`;
+  return `<div class="card sheet">` + ramas.map(r => `
+    <div class="orn"><span>${esc(r.name)}</span></div>
+    ${r.skills.map(sk => {
+      const u = unlockState(sk);
+      return `<div class="feat ${u.open?"":"lock"}">
+        <div class="fi">${esc(r.icon||"✦")}</div>
+        <div class="fw">
+          <div class="fn">${esc(sk.name)}</div>
+          <div class="fa">${u.open
+            ? ((sk.attrs||[]).map(a=>ATTRS[a]?ATTRS[a][1]:a).join(" · ") || "sin atributo")
+            : "Requiere " + u.missing.map(esc).join(" y ")}</div>
+        </div>
+        <div class="fl">${u.open
+          ? `<b>Nivel ${sk.level}</b><div class="bar">${Array.from({length:MAXLVL},(_,i)=>`<i class="${i<sk.level?"on":""}"></i>`).join("")}</div>`
+          : `<b>🔒 Bloqueada</b>`}</div>
+      </div>`;
+    }).join("")}`).join("") + `</div>`;
+}
+
 function renderTree(){
+  document.getElementById("bAddBranch").hidden = !editMode;
+  document.getElementById("bEditTree").textContent = editMode ? "Listo" : "Editar";
+  document.getElementById("bEditTree").classList.toggle("gold", editMode);
+  document.getElementById("treeHint").textContent = editMode
+    ? "Toca los casilleros para poner el nivel que sientas que tienes, de 0 a 10."
+    : "Tu ficha. Para cambiar niveles o quitar skills, toca Editar; para sumar más, ve a Explorar.";
+  if(!editMode){ document.getElementById("treeWrap").innerHTML = sheetHTML(); return; }
+  return renderTreeEdit();
+}
+
+function renderTreeEdit(){
   const open = new Set([...document.querySelectorAll(".branch[open]")].map(d=>d.dataset.id));
   const openAll = !treeDrawn; treeDrawn = true;
   const vacias = st.ramas.filter(r => !r.skills.length);
@@ -1120,6 +1186,7 @@ document.getElementById("bEditChar").onclick = () => {
   });
 };
 document.getElementById("bAddBranch").onclick = () => branchForm(null);
+document.getElementById("bEditTree").onclick = () => { editMode = !editMode; renderTree(); };
 document.getElementById("bAddQuest").onclick = () => questForm(null);
 document.getElementById("bOwnSkill").onclick = () => skillForm(null, (st.ramas[0]||{}).id);
 document.getElementById("bClearLog").onclick = () => {
