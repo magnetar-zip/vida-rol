@@ -10,7 +10,7 @@
 :root{
   --bg:#0d0a07; --bg2:#16110c; --panel:#1d1711; --panel2:#262017;
   --line:#3a2f21; --gold:#c9a227; --gold2:#e8c75a; --ink:#e8dfcf;
-  --dim:#9c8f7a; --red:#9b2c22; --green:#4c7a3f; --blue:#3f5c7a;
+  --dim:#9c8f7a; --red:#9b2c22; --green:#4c7a3f;
   --rad:10px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -21,28 +21,25 @@ body{
   color:var(--ink);
   font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   font-size:16px; line-height:1.45;
-  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+  padding-bottom:calc(74px + env(safe-area-inset-bottom));
   overscroll-behavior-y:contain;
 }
 h1,h2,h3{font-weight:normal;letter-spacing:.02em;margin:0}
 button{font-family:inherit;color:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:16px}
 
-/* ---------- cabecera ---------- */
 header{
   position:sticky;top:0;z-index:20;
   background:linear-gradient(#14100b,#14100bee);
   border-bottom:1px solid var(--line);
   backdrop-filter:blur(6px);
-  padding:10px 14px calc(10px + env(safe-area-inset-top)) 14px;
-  padding-top:calc(10px + env(safe-area-inset-top));
+  padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));
 }
 .hdr{display:flex;align-items:center;gap:10px}
 .crest{
   width:40px;height:40px;flex:0 0 40px;border-radius:50%;
   border:1px solid var(--gold);display:grid;place-items:center;
-  background:radial-gradient(circle at 30% 25%, #3a2d18, #16110c);
-  font-size:20px
+  background:radial-gradient(circle at 30% 25%, #3a2d18, #16110c);font-size:20px
 }
 .hdr h1{font-size:19px;color:var(--gold2)}
 .hdr .sub{font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
@@ -50,7 +47,6 @@ header{
 .lvlbadge b{display:block;font-size:19px;color:var(--gold2);line-height:1}
 .lvlbadge span{font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
 
-/* ---------- layout ---------- */
 main{padding:14px;max-width:760px;margin:0 auto}
 .view{display:none;animation:fade .25s ease}
 .view.on{display:block}
@@ -58,32 +54,31 @@ main{padding:14px;max-width:760px;margin:0 auto}
 
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:14px;margin-bottom:12px}
 .card.tight{padding:10px 12px}
+.card.call{border-color:var(--gold);background:linear-gradient(#241c10,#1a150e)}
 .card h2{font-size:15px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;
-  display:flex;align-items:center;gap:8px}
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card h2 .act{margin-left:auto;font-size:11px;letter-spacing:0;text-transform:none}
 .muted{color:var(--dim);font-size:13px}
 hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 
-/* ---------- botones ---------- */
 .btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:14px}
 .btn:active{transform:scale(.97)}
 .btn.gold{border-color:var(--gold);color:var(--gold2);background:#241c10}
 .btn.sm{padding:5px 9px;font-size:12px}
 .btn.danger{border-color:#6b2b22;color:#e49b90}
 .btn.block{display:block;width:100%;text-align:center}
+.btn[disabled]{opacity:.45;pointer-events:none}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 
-/* ---------- atributos ---------- */
 .attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.attr{background:var(--panel2);border:1px solid var(--line);border-radius:var(--rad);padding:9px 4px;text-align:center;position:relative;overflow:hidden}
+.attr{background:var(--panel2);border:1px solid var(--line);border-radius:var(--rad);padding:9px 4px;text-align:center;overflow:hidden}
 .attr .ab{font-size:10px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
 .attr .sc{font-size:26px;color:var(--gold2);line-height:1.1}
-.attr .md{font-size:12px;color:var(--ink)}
+.attr .md{font-size:12px}
 .attr .nm{font-size:10px;color:var(--dim);margin-top:2px}
 .attr.up{animation:pulse 1.2s ease}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #c9a22799}60%{box-shadow:0 0 0 14px #c9a22700}100%{box-shadow:0 0 0 0 #c9a22700}}
 
-/* ---------- skills ---------- */
 .branch{margin-bottom:12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);overflow:hidden}
 .branch > summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px;background:var(--panel2)}
 .branch > summary::-webkit-details-marker{display:none}
@@ -104,9 +99,15 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 .pip.fill{background:linear-gradient(#e8c75a,#a8831c);border-color:var(--gold2);color:#2a1f08}
 .skill.locked{opacity:.55}
 .skill .lockmsg{font-size:11px;color:#c08b4a;margin-top:4px}
-.skill .ctr{display:flex;gap:6px;align-items:center;margin-top:4px}
+.skill .ctr{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
 
-/* ---------- misiones ---------- */
+.cat{border-top:1px solid var(--line);padding:10px 2px;display:flex;gap:10px;align-items:flex-start}
+.cat:first-child{border-top:0}
+.cat .info{flex:1;min-width:0}
+.cat .cn{font-size:15px}
+.cat .cm{font-size:11px;color:var(--dim)}
+.cat .have{font-size:11px;color:var(--green);white-space:nowrap;align-self:center}
+
 .quest{border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);padding:12px;margin-bottom:10px}
 .quest.done{opacity:.6}
 .quest .qt{font-size:16px;color:var(--gold2);display:flex;gap:8px;align-items:baseline}
@@ -114,11 +115,10 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 .quest .ch{font-size:10px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
 .quest p{margin:6px 0 8px;font-size:14px;color:#cdc2ad}
 
-/* ---------- dado ---------- */
 .d20wrap{text-align:center;padding:10px 0}
 .d20{
   width:132px;height:132px;margin:0 auto;display:grid;place-items:center;
-  font-size:46px;color:#2a1f08;position:relative;
+  font-size:46px;color:#2a1f08;
   clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
   background:linear-gradient(160deg,#e8c75a,#9a7a18 60%,#6d5510);
   text-shadow:0 1px 0 #f3e2a8;
@@ -137,57 +137,50 @@ hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
 .verdict.no{color:#e49b90}
 .calc{font-size:13px;color:var(--dim);margin-top:4px}
 
-/* ---------- diario ---------- */
 .log{border-left:2px solid var(--line);padding-left:12px;margin-left:4px}
 .entry{margin-bottom:14px;position:relative}
 .entry::before{content:"";position:absolute;left:-17px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--gold);border:1px solid var(--bg)}
 .entry .when{font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
 .entry .txt{font-size:14px;color:#d8cdb8;font-style:italic}
 
-/* ---------- formularios ---------- */
 label{display:block;font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:10px 0 4px}
-input[type=text],input[type=number],select,textarea{
-  width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;
-  padding:10px;color:var(--ink);
+input[type=text],input[type=search],input[type=number],select,textarea{
+  width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);
 }
 textarea{min-height:70px;resize:vertical}
 .chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);
   text-transform:none;letter-spacing:0;background:var(--panel2);border:1px solid var(--line);
   border-radius:20px;padding:5px 11px;margin:0 6px 6px 0}
 .chk input{accent-color:var(--gold)}
+.qrow{border-top:1px solid var(--line);padding:10px 0}
+.qrow:first-child{border-top:0}
+.qrow .qq{font-size:15px;margin-bottom:6px}
+.qgroup{font-size:11px;color:var(--gold);letter-spacing:.12em;text-transform:uppercase;margin:14px 0 2px}
 
-/* ---------- modal ---------- */
-dialog{
-  border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--ink);
-  padding:0;width:min(560px,94vw);max-height:88vh;
-}
+dialog{border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--ink);
+  padding:0;width:min(560px,94vw);max-height:88vh}
 dialog::backdrop{background:#000c;backdrop-filter:blur(2px)}
 .dlg-h{padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--gold2);
-  letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center}
+  letter-spacing:.08em;text-transform:uppercase}
 .dlg-b{padding:14px 16px;overflow:auto;max-height:62vh}
 .dlg-f{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
 
-/* ---------- nav ---------- */
 nav{
   position:fixed;left:0;right:0;bottom:0;z-index:30;
-  display:grid;grid-template-columns:repeat(5,1fr);
+  display:grid;grid-template-columns:repeat(6,1fr);
   background:#14100bf2;border-top:1px solid var(--line);
   padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px);
 }
 nav button{background:none;border:0;padding:9px 0 10px;display:grid;gap:2px;justify-items:center;color:var(--dim)}
-nav button .ic{font-size:19px;line-height:1}
-nav button .lb{font-size:10px;letter-spacing:.04em}
+nav button .ic{font-size:18px;line-height:1}
+nav button .lb{font-size:9px;letter-spacing:.02em}
 nav button.on{color:var(--gold2)}
 nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
 
-/* ---------- aviso del máster ---------- */
 #toasts{position:fixed;left:10px;right:10px;top:calc(68px + env(safe-area-inset-top));z-index:70;display:grid;gap:8px;pointer-events:none}
-.toast{
-  border:1px solid var(--gold);border-radius:var(--rad);
-  background:linear-gradient(#241c10,#16110c);
-  padding:11px 13px;font-size:14px;font-style:italic;color:#eadfc4;
-  box-shadow:0 8px 24px #000a;animation:tin .35s ease;
-}
+.toast{border:1px solid var(--gold);border-radius:var(--rad);
+  background:linear-gradient(#241c10,#16110c);padding:11px 13px;font-size:14px;font-style:italic;
+  color:#eadfc4;box-shadow:0 8px 24px #000a;animation:tin .35s ease}
 .toast b{font-style:normal;color:var(--gold2);display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
 .toast.out{animation:tout .4s ease forwards}
 @keyframes tin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
@@ -210,6 +203,12 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
 <main>
   <!-- ======== FICHA ======== -->
   <section class="view on" id="v-ficha">
+    <div class="card call" id="testCall" hidden>
+      <h2>Antes de empezar</h2>
+      <p class="muted" style="margin:0 0 10px">Unas preguntas cortas para dejar tu ficha con lo que ya sabes, en vez de partir todo en cero.</p>
+      <button class="btn gold block" data-act="test">Hacer el test inicial</button>
+    </div>
+
     <div class="card">
       <h2>Ficha del personaje <button class="btn sm act" id="bEditChar">Editar</button></h2>
       <div class="row" style="align-items:center;gap:12px">
@@ -227,7 +226,7 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
     <div class="card">
       <h2>Atributos</h2>
       <div class="attrs" id="attrGrid"></div>
-      <p class="muted" style="margin:10px 0 0">Suben solos con los niveles de tus skills. Base 8; cada 2 puntos de aprendizaje en una rama de ese atributo suman 1.</p>
+      <p class="muted" style="margin:10px 0 0">Suben solos con los niveles de tus skills. Base 8; cada 2 puntos de aprendizaje en una skill de ese atributo suman 1.</p>
     </div>
 
     <div class="card">
@@ -238,6 +237,7 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
     <div class="card tight">
       <h2>Datos</h2>
       <div class="row">
+        <button class="btn sm" data-act="test">Rehacer el test</button>
         <button class="btn sm" id="bExport">Exportar copia</button>
         <button class="btn sm" id="bImport">Importar copia</button>
         <button class="btn sm danger" id="bReset">Reiniciar todo</button>
@@ -248,20 +248,30 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
   <!-- ======== SKILLS ======== -->
   <section class="view" id="v-skills">
     <div class="card tight">
-      <h2>Árbol de skills
-        <button class="btn sm act gold" id="bAddBranch">+ Rama</button>
-      </h2>
-      <p class="muted" style="margin:0">Pon el nivel que sientas que tienes, de 0 a 10. Las skills bloqueadas se abren al cumplir sus requisitos.</p>
+      <h2>Tu árbol <button class="btn sm act gold" id="bAddBranch">+ Rama</button></h2>
+      <p class="muted" style="margin:0">Pon el nivel que sientas que tienes, de 0 a 10. Las bloqueadas se abren al cumplir sus requisitos. Para sumar más, ve a Explorar.</p>
     </div>
     <div id="treeWrap"></div>
+  </section>
+
+  <!-- ======== EXPLORAR ======== -->
+  <section class="view" id="v-explorar">
+    <div class="card tight">
+      <h2>Explorar skills <button class="btn sm act gold" id="bOwnSkill">Crear la mía</button></h2>
+      <p class="muted" style="margin:0 0 8px">Busca en el catálogo y suma a tu árbol lo que te interese. Si agregas algo que depende de otra skill, esa se suma también.</p>
+      <input type="search" id="exSearch" placeholder="Buscar: kanji, guitarra, soldar…">
+      <select id="exRama" style="margin-top:8px"></select>
+      <div class="row" style="margin-top:8px">
+        <label class="chk" style="margin:0"><input type="checkbox" id="exHide" checked> Ocultar las que ya tengo</label>
+      </div>
+    </div>
+    <div id="exWrap"></div>
   </section>
 
   <!-- ======== MISIONES ======== -->
   <section class="view" id="v-misiones">
     <div class="card tight">
-      <h2>Misiones de la historia
-        <button class="btn sm act gold" id="bAddQuest">+ Misión</button>
-      </h2>
+      <h2>Misiones de la historia <button class="btn sm act gold" id="bAddQuest">+ Misión</button></h2>
       <p class="muted" style="margin:0">Las metas grandes de tu vida, como capítulos.</p>
     </div>
     <div id="questWrap"></div>
@@ -297,7 +307,7 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
     </div>
   </section>
 
-  <!-- ======== DIARIO ======== -->
+  <!-- ======== CRÓNICA ======== -->
   <section class="view" id="v-diario">
     <div class="card">
       <h2>Crónica del máster <button class="btn sm act" id="bClearLog">Limpiar</button></h2>
@@ -309,6 +319,7 @@ nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
 <nav>
   <button data-view="ficha" class="on"><span class="ic">🛡️</span><span class="lb">Ficha</span></button>
   <button data-view="skills"><span class="ic">🌳</span><span class="lb">Skills</span></button>
+  <button data-view="explorar"><span class="ic">🧭</span><span class="lb">Explorar</span></button>
   <button data-view="misiones"><span class="ic">📜</span><span class="lb">Misiones</span></button>
   <button data-view="dado"><span class="ic">🎲</span><span class="lb">Dado</span></button>
   <button data-view="diario"><span class="ic">📖</span><span class="lb">Crónica</span></button>
@@ -339,52 +350,63 @@ const ATTRS = {
   INT:["Inteligencia","INT"], SAB:["Sabiduría","SAB"], CAR:["Carisma","CAR"]
 };
 const uid = p => p + Math.random().toString(36).slice(2,8);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* nombres del árbol original, para enlazarlos con el catálogo */
+const ALIAS = {
+  "Kanji básico":"jp_kanji_n5", "Conversación en japonés":"jp_conv_basica",
+  "Un instrumento":"mu_guitarra", "Astrofotografía":"as_foto_amplia",
+  "Aves":"na_aves_vista", "Plantas e insectos":"na_plantas",
+  "Ilustración":"cr_lapiz", "Electrónica":"te_electronica",
+  "Escalada":"cu_boulder", "Vóley":"cu_voley_recepcion"
+};
 
 /* ---------- estado inicial ---------- */
 function seed(){
-  const S = (name, attrs, level, requires) => ({id:uid("s"), name, attrs, level:level||0, requires:requires||[], note:""});
+  const S = (cat, name, attrs, requires) => ({id:uid("s"), cat, name, attrs, level:0, requires:requires||[], note:""});
   const ramas = [
-    {id:"r_idi", icon:"🗣️", name:"Idiomas", skills:[
-      S("Hiragana", ["INT"], 0),
-      S("Katakana", ["INT"], 0),
-      S("Kanji básico", ["INT","SAB"], 0, [{skill:"Hiragana", level:5},{skill:"Katakana", level:5}]),
-      S("Conversación en japonés", ["CAR","INT"], 0, [{skill:"Hiragana", level:3}])
+    {id:"r_idi", cat:"idiomas", icon:"🗣️", name:"Idiomas", skills:[
+      S("jp_hiragana","Hiragana",["INT"]),
+      S("jp_katakana","Katakana",["INT"]),
+      S("jp_kanji_n5","Kanji N5",["INT","SAB"],[{skill:"jp_hiragana",level:5},{skill:"jp_katakana",level:5}]),
+      S("jp_conv_basica","Conversación básica en japonés",["CAR","INT"],[{skill:"jp_hiragana",level:3}])
     ]},
-    {id:"r_mus", icon:"🎵", name:"Música", skills:[
-      S("Leer partituras", ["INT"], 0),
-      S("Ritmo", ["DES"], 0),
-      S("Un instrumento", ["DES","CAR"], 0, [{skill:"Leer partituras", level:4}])
+    {id:"r_mus", cat:"musica", icon:"🎵", name:"Música", skills:[
+      S("mu_partituras","Leer partituras",["INT"]),
+      S("mu_ritmo","Ritmo",["DES"]),
+      S("mu_guitarra","Guitarra",["DES","CAR"],[{skill:"mu_partituras",level:3}])
     ]},
-    {id:"r_cie", icon:"🔭", name:"Cielo y naturaleza", skills:[
-      S("Astrofotografía", ["SAB","INT"], 0),
-      S("Aves", ["SAB"], 0),
-      S("Plantas e insectos", ["SAB"], 0)
+    {id:"r_cie", cat:"cielo", icon:"🔭", name:"Cielo y naturaleza", skills:[
+      S("as_foto_amplia","Astrofotografía de campo amplio",["SAB","DES"]),
+      S("na_aves_vista","Identificar aves por vista",["SAB"]),
+      S("na_plantas","Identificar plantas nativas",["SAB"])
     ]},
-    {id:"r_cre", icon:"🎨", name:"Creación", skills:[
-      S("Diseño de juegos de mesa", ["INT","CAR"], 0),
-      S("Ilustración", ["DES"], 0),
-      S("Journaling", ["SAB"], 0)
+    {id:"r_cre", cat:"creacion", icon:"🎨", name:"Creación", skills:[
+      S("cr_juegos","Diseño de juegos de mesa",["INT","CAR"]),
+      S("cr_lapiz","Ilustración a lápiz",["DES"]),
+      S("cr_journaling","Journaling",["SAB"])
     ]},
-    {id:"r_tec", icon:"⚙️", name:"Técnica", skills:[
-      S("Programación", ["INT"], 0),
-      S("Electrónica", ["INT","DES"], 0),
-      S("Domótica", ["INT"], 0, [{skill:"Programación", level:3},{skill:"Electrónica", level:3}])
+    {id:"r_tec", cat:"tecnica", icon:"⚙️", name:"Técnica", skills:[
+      S("te_programacion","Programación",["INT"]),
+      S("te_electronica","Electrónica básica",["INT","DES"]),
+      S("te_domotica","Domótica",["INT"],[{skill:"te_programacion",level:3},{skill:"te_electronica",level:3}])
     ]},
-    {id:"r_cue", icon:"💪", name:"Cuerpo", skills:[
-      S("Fuerza", ["FUE"], 0),
-      S("Escalada", ["FUE","DES"], 0),
-      S("Vóley", ["DES","CON"], 0)
+    {id:"r_cue", cat:"cuerpo", icon:"💪", name:"Cuerpo", skills:[
+      S("cu_fuerza","Fuerza",["FUE"]),
+      S("cu_boulder","Escalada en boulder",["FUE","DES"],[{skill:"cu_fuerza",level:3}]),
+      S("cu_voley_recepcion","Vóley: recepción",["DES"])
     ]},
-    {id:"r_dia", icon:"🏠", name:"Vida diaria", skills:[
-      S("Cocina vegetariana", ["CON","SAB"], 0),
-      S("Manejo", ["DES"], 0),
-      S("Bricolaje", ["FUE","DES"], 0)
+    {id:"r_dia", cat:"diaria", icon:"🏠", name:"Vida diaria", skills:[
+      S("vd_cocina_veg","Cocina vegetariana",["CON","SAB"]),
+      S("vd_manejo","Manejo",["DES"]),
+      S("vd_bricolaje","Bricolaje",["FUE","DES"])
     ]}
   ];
-  // los requisitos se guardan por id, no por nombre
-  const byName = {};
-  ramas.forEach(r => r.skills.forEach(s => byName[s.name] = s.id));
-  ramas.forEach(r => r.skills.forEach(s => s.requires = s.requires.map(q => ({skill: byName[q.skill], level: q.level}))));
+  const bySlug = {};
+  ramas.forEach(r => r.skills.forEach(s => bySlug[s.cat] = s.id));
+  ramas.forEach(r => r.skills.forEach(s => {
+    s.requires = s.requires.map(q => ({skill: bySlug[q.skill], level:q.level})).filter(q => q.skill);
+  }));
   return {
     char:{name:"Mauri", clase:"Erudito errante", portrait:"🧙", concept:"Aprende de todo un poco y anota lo que encuentra."},
     ramas,
@@ -392,7 +414,7 @@ function seed(){
       {id:uid("q"), chapter:"Capítulo I", title:"Leer un manga entero en japonés", desc:"Sin diccionario al lado, aunque sea uno fácil.", done:false},
       {id:uid("q"), chapter:"Capítulo I", title:"Tocar una canción completa de memoria", desc:"De principio a fin, sin parar a mirar la partitura.", done:false}
     ],
-    log:[], rolls:[], seen:{lvl:0, attrs:{}, unlocked:[]}
+    log:[], rolls:[], seen:{lvl:0, attrs:{}, unlocked:[], test:false}
   };
 }
 
@@ -404,9 +426,11 @@ function load(){
     const d = JSON.parse(raw);
     if(!d || !Array.isArray(d.ramas)) return seed();
     d.log = d.log||[]; d.rolls = d.rolls||[];
-    d.seen = d.seen||{lvl:0, attrs:{}, unlocked:[]};
+    d.seen = d.seen||{};
     d.seen.unlocked = d.seen.unlocked||[];
     d.seen.attrs = d.seen.attrs||{};
+    d.seen.lvl = d.seen.lvl||0;
+    d.seen.test = !!d.seen.test;
     return d;
   }catch(e){ return seed(); }
 }
@@ -419,8 +443,94 @@ function save(){
   }, 120);
 }
 
+/* ---------- catálogo ---------- */
+let CAT = null, CATERR = null;
+const catRamas = () => (CAT && CAT.ramas) || [];
+function catSkill(slug){
+  for(const r of catRamas()){
+    const s = r.skills.find(x => x.id === slug);
+    if(s) return Object.assign({}, s, {ramaId:r.id, ramaName:r.name, ramaIcon:r.icon});
+  }
+  return null;
+}
+async function loadCatalog(){
+  try{
+    const res = await fetch("catalogo.json", {cache:"no-cache"});
+    if(!res.ok) throw new Error("HTTP " + res.status);
+    const d = await res.json();
+    if(!d || !Array.isArray(d.ramas)) throw new Error("formato inesperado");
+    CAT = d;
+    linkCatalog();
+  }catch(e){
+    CATERR = String(e.message || e);
+  }
+  renderExplore(); renderTestCall();
+}
+function linkCatalog(){
+  const byName = {};
+  catRamas().forEach(r => r.skills.forEach(s => byName[s.name.toLowerCase()] = s.id));
+  let touched = false;
+  st.ramas.forEach(r => r.skills.forEach(s => {
+    if(s.cat) return;
+    const slug = byName[(s.name||"").toLowerCase()] || ALIAS[s.name];
+    if(slug){ s.cat = slug; touched = true; }
+  }));
+  if(touched) save();
+}
+function ensureRama(cid){
+  let r = st.ramas.find(x => x.cat === cid);
+  if(r) return r;
+  const cr = catRamas().find(x => x.id === cid);
+  r = cr && st.ramas.find(x => (x.name||"").toLowerCase() === cr.name.toLowerCase());
+  if(r){ r.cat = cid; return r; }
+  const nr = {id:uid("r"), cat:cid, name:cr?cr.name:"Otras", icon:cr?cr.icon:"✦", skills:[]};
+  st.ramas.push(nr);
+  return nr;
+}
+/* agrega una skill del catálogo y, si faltan, sus requisitos */
+function ensureCatSkill(slug, chain, added){
+  const have = allSkills().find(s => s.cat === slug);
+  if(have) return have.id;
+  const c = catSkill(slug);
+  if(!c || chain.has(slug)) return null;
+  chain.add(slug);
+  const reqs = (c.requires||[])
+    .map(q => ({skill: ensureCatSkill(q.skill, chain, added), level:q.level}))
+    .filter(q => q.skill);
+  const id = uid("s");
+  ensureRama(c.ramaId).skills.push({id, cat:slug, name:c.name, attrs:c.attrs||[], level:0, requires:reqs, note:""});
+  added.push(c.name);
+  return id;
+}
+function addFromCatalog(slug){
+  const added = [];
+  const id = ensureCatSkill(slug, new Set(), added);
+  if(!id) return null;
+  const c = catSkill(slug);
+  const extra = added.filter(n => n !== c.name);
+  save(); renderAll(); checkMilestones();
+  toast("Skill nueva", extra.length
+    ? c.name + " se suma a tu árbol, junto con lo que necesita: " + extra.join(", ") + "."
+    : c.name + " se suma a tu árbol.");
+  return id;
+}
+/* si declaras saber algo, lo que viene antes también sube a lo mínimo necesario */
+function raisePrereqs(id, chain){
+  chain = chain || new Set();
+  if(chain.has(id)) return;
+  chain.add(id);
+  const s = findSkill(id);
+  if(!s) return;
+  (s.requires||[]).forEach(q => {
+    const t = findSkill(q.skill);
+    if(!t) return;
+    if((t.level||0) < q.level) setLevelRaw(t.id, q.level);
+    raisePrereqs(t.id, chain);
+  });
+}
+
 /* ---------- cálculos ---------- */
-const allSkills = () => st.ramas.flatMap(r => r.skills.map(s => ({...s, rama:r.name, ramaId:r.id})));
+const allSkills = () => st.ramas.flatMap(r => r.skills.map(s => Object.assign({}, s, {rama:r.name, ramaId:r.id})));
 const findSkill = id => allSkills().find(s => s.id === id);
 
 function attrScores(){
@@ -500,17 +610,17 @@ function toast(kind, text){
   setTimeout(()=>{ el.classList.add("out"); setTimeout(()=>el.remove(), 400); }, 5200);
 }
 
-/* detecta y narra todo lo que cambió desde la última revisión */
+let quiet = false;
 function checkMilestones(){
   const lvl = charLevel();
   if(lvl > (st.seen.lvl||0)){
-    if(st.seen.lvl) chronicle("Subiste de nivel", speak(V_CHARLVL, {n:lvl}));
+    if(st.seen.lvl && !quiet) chronicle("Subiste de nivel", speak(V_CHARLVL, {n:lvl}));
     st.seen.lvl = lvl;
   }
   const sc = attrScores();
   Object.keys(sc).forEach(k => {
     const prev = st.seen.attrs[k];
-    if(prev !== undefined && sc[k] > prev){
+    if(prev !== undefined && sc[k] > prev && !quiet){
       chronicle("Atributo", speak(V_ATTR, {a:ATTRS[k][0], n:sc[k]}));
       const node = document.querySelector('.attr[data-a="'+k+'"]');
       if(node){ node.classList.remove("up"); void node.offsetWidth; node.classList.add("up"); }
@@ -523,7 +633,7 @@ function checkMilestones(){
     const known = st.seen.unlocked.includes(s.id);
     if(open && !known){
       st.seen.unlocked.push(s.id);
-      chronicle("Desbloqueo", speak(V_UNLOCK, {s:s.name}));
+      if(!quiet) chronicle("Desbloqueo", speak(V_UNLOCK, {s:s.name}));
     }else if(!open && known){
       st.seen.unlocked = st.seen.unlocked.filter(x => x !== s.id);
     }
@@ -532,13 +642,21 @@ function checkMilestones(){
 }
 
 /* ---------- render ---------- */
-function renderAll(){ renderHeader(); renderFicha(); renderTree(); renderQuests(); renderModOptions(); renderRolls(); renderLog(); }
+function renderAll(){
+  renderHeader(); renderFicha(); renderTree(); renderExplore();
+  renderQuests(); renderModOptions(); renderRolls(); renderLog(); renderTestCall();
+}
 
 function renderHeader(){
   document.getElementById("hName").textContent = st.char.name || "Sin nombre";
   document.getElementById("hClass").textContent = st.char.clase || "";
   document.getElementById("hLvl").textContent = charLevel();
   document.querySelector(".crest").textContent = st.char.portrait || "🎲";
+}
+
+function renderTestCall(){
+  const show = CAT && !st.seen.test && totalLevels() === 0;
+  document.getElementById("testCall").hidden = !show;
 }
 
 function renderFicha(){
@@ -564,11 +682,9 @@ function renderFicha(){
   const locked = sk.filter(s => !unlockState(s).open);
   const quests = st.misiones.filter(q=>!q.done).length;
   document.getElementById("fSummary").innerHTML = `
-    <div class="muted">Skills con avance: ${sk.filter(s=>s.level>0).length} de ${sk.length} · bloqueadas: ${locked.length} · misiones abiertas: ${quests}</div>
+    <div class="muted">Skills en tu árbol: ${sk.length} · con avance: ${sk.filter(s=>s.level>0).length} · bloqueadas: ${locked.length} · misiones abiertas: ${quests}</div>
     ${top.length ? "<hr class='rule'>" + top.map(s=>`<div style="display:flex;gap:8px"><span>${esc(s.name)}</span><span style="margin-left:auto;color:var(--gold2)">nivel ${s.level}</span></div>`).join("") : ""}`;
 }
-
-const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let treeDrawn = false;
 function renderTree(){
@@ -583,7 +699,7 @@ function renderTree(){
         <span class="bc">${done}/${r.skills.length}</span>
       </summary>
       <div class="body">
-        ${r.skills.map(s => skillHTML(r, s)).join("") || '<p class="muted" style="padding:8px 4px">Esta rama todavía no tiene skills.</p>'}
+        ${r.skills.map(s => skillHTML(s)).join("") || '<p class="muted" style="padding:8px 4px">Esta rama todavía no tiene skills.</p>'}
         <div class="row" style="margin-top:10px">
           <button class="btn sm gold" data-act="addskill" data-r="${r.id}">+ Skill</button>
           <button class="btn sm" data-act="editbranch" data-r="${r.id}">Editar rama</button>
@@ -594,7 +710,7 @@ function renderTree(){
   }).join("");
 }
 
-function skillHTML(r, s){
+function skillHTML(s){
   const u = unlockState(s);
   const pips = Array.from({length:MAXLVL}, (_,i) =>
     `<button class="pip ${i < s.level ? "fill":""}" data-act="setlvl" data-s="${s.id}" data-v="${i+1}" title="Nivel ${i+1}">${i+1}</button>`).join("");
@@ -612,6 +728,63 @@ function skillHTML(r, s){
       <button class="btn sm danger" data-act="delskill" data-s="${s.id}">Quitar</button>
     </div>
   </div>`;
+}
+
+function renderExplore(){
+  const wrap = document.getElementById("exWrap");
+  const sel = document.getElementById("exRama");
+  if(CATERR || !CAT){
+    sel.innerHTML = "";
+    wrap.innerHTML = `<div class="card"><h2>Catálogo no disponible</h2>
+      <p class="muted">No se pudo leer <b>catalogo.json</b>${CATERR?" ("+esc(CATERR)+")":""}.
+      Si abriste el archivo con doble clic, el navegador bloquea la lectura de archivos vecinos.
+      Ábrela desde GitHub Pages, o levanta un servidor en la carpeta con
+      <code>python3 -m http.server</code> y entra a localhost.</p>
+      <p class="muted">El resto de la app funciona igual: puedes crear tus skills a mano.</p></div>`;
+    return;
+  }
+  if(sel.options.length !== catRamas().length + 1){
+    sel.innerHTML = '<option value="">Todas las ramas</option>' +
+      catRamas().map(r => `<option value="${r.id}">${esc(r.icon)} ${esc(r.name)}</option>`).join("");
+  }
+  const q = (document.getElementById("exSearch").value||"").trim().toLowerCase();
+  const only = sel.value;
+  const hide = document.getElementById("exHide").checked;
+  const mine = new Set(allSkills().map(s => s.cat).filter(Boolean));
+
+  let total = 0;
+  const html = catRamas().filter(r => !only || r.id === only).map(r => {
+    const list = r.skills.filter(s => {
+      if(hide && mine.has(s.id)) return false;
+      if(!q) return true;
+      return (s.name + " " + r.name).toLowerCase().includes(q);
+    });
+    if(!list.length) return "";
+    total += list.length;
+    return `<div class="card">
+      <h2>${esc(r.icon)} ${esc(r.name)} <span class="act muted">${list.length}</span></h2>
+      ${list.map(s => {
+        const have = mine.has(s.id);
+        const reqs = (s.requires||[]).map(x => {
+          const t = catSkill(x.skill);
+          return (t?t.name:x.skill) + " " + x.level;
+        });
+        return `<div class="cat">
+          <div class="info">
+            <div class="cn">${esc(s.name)}</div>
+            <div class="cm">${(s.attrs||[]).map(a=>ATTRS[a]?ATTRS[a][1]:a).join(" · ")}${reqs.length?" · pide "+esc(reqs.join(", ")):""}</div>
+          </div>
+          ${have ? '<span class="have">ya la tienes</span>'
+                 : `<button class="btn sm gold" data-act="addcat" data-c="${esc(s.id)}">Agregar</button>`}
+        </div>`;
+      }).join("")}
+    </div>`;
+  }).join("");
+
+  wrap.innerHTML = html || `<div class="card"><p class="muted" style="margin:0">Nada que mostrar con ese filtro.
+    ${hide?"Puede que ya las tengas todas: desmarca «ocultar las que ya tengo».":""}</p></div>`;
+  if(total) wrap.insertAdjacentHTML("beforeend",
+    `<p class="muted" style="text-align:center">${total} skills del catálogo${q?" para «"+esc(q)+"»":""}.</p>`);
 }
 
 function renderQuests(){
@@ -635,9 +808,7 @@ function renderModOptions(){
   const prev = sel.value;
   const sc = attrScores();
   let html = '<optgroup label="Atributos">';
-  Object.keys(ATTRS).forEach(k => {
-    html += `<option value="a:${k}">${ATTRS[k][0]} (${fmt(modOf(sc[k]))})</option>`;
-  });
+  Object.keys(ATTRS).forEach(k => html += `<option value="a:${k}">${ATTRS[k][0]} (${fmt(modOf(sc[k]))})</option>`);
   html += '</optgroup>';
   st.ramas.forEach(r => {
     const open = r.skills.filter(s => unlockState(s).open);
@@ -647,7 +818,7 @@ function renderModOptions(){
     html += '</optgroup>';
   });
   sel.innerHTML = html;
-  if(prev && sel.querySelector(`option[value="${prev}"]`)) sel.value = prev;
+  if(prev && sel.querySelector('option[value="'+prev+'"]')) sel.value = prev;
 }
 
 function skillBonus(s, sc){
@@ -678,18 +849,25 @@ function renderLog(){
     </div>`).join("");
 }
 
-/* ---------- acciones del árbol ---------- */
-function setLevel(id, v){
+/* ---------- niveles ---------- */
+function setLevelRaw(id, v){
   for(const r of st.ramas){
     const s = r.skills.find(x => x.id === id);
     if(!s) continue;
-    const before = s.level||0;
-    s.level = (before === v) ? v-1 : v;
-    if(s.level < 0) s.level = 0;
-    if(s.level > before) chronicle("Nivel", speak(V_LEVEL, {s:s.name, n:s.level, p:st.char.name||"El personaje"}));
-    save(); renderAll(); checkMilestones(); renderFicha();
-    return;
+    s.level = Math.max(0, Math.min(MAXLVL, v));
+    return s;
   }
+  return null;
+}
+function setLevel(id, v){
+  const s = findSkill(id);
+  if(!s) return;
+  const before = s.level||0;
+  const next = (before === v) ? v-1 : v;
+  setLevelRaw(id, next);
+  const now = findSkill(id).level;
+  if(now > before) chronicle("Nivel", speak(V_LEVEL, {s:s.name, n:now, p:st.char.name||"El personaje"}));
+  save(); renderAll(); checkMilestones(); renderFicha();
 }
 
 document.addEventListener("click", ev => {
@@ -697,11 +875,13 @@ document.addEventListener("click", ev => {
   if(!b) return;
   const act = b.dataset.act;
   if(act === "setlvl") return setLevel(b.dataset.s, +b.dataset.v);
+  if(act === "addcat") return addFromCatalog(b.dataset.c);
+  if(act === "test") return testForm();
   if(act === "editskill") return skillForm(b.dataset.s);
   if(act === "addskill") return skillForm(null, b.dataset.r);
   if(act === "delskill"){
     const s = findSkill(b.dataset.s);
-    if(!confirm("¿Quitar la skill «"+s.name+"»?")) return;
+    if(!s || !confirm("¿Quitar la skill «"+s.name+"»?")) return;
     st.ramas.forEach(r => {
       r.skills = r.skills.filter(x => x.id !== s.id);
       r.skills.forEach(x => x.requires = (x.requires||[]).filter(q => q.skill !== s.id));
@@ -711,7 +891,7 @@ document.addEventListener("click", ev => {
   if(act === "editbranch") return branchForm(b.dataset.r);
   if(act === "delbranch"){
     const r = st.ramas.find(x => x.id === b.dataset.r);
-    if(!confirm("¿Quitar la rama «"+r.name+"» con sus "+r.skills.length+" skills?")) return;
+    if(!r || !confirm("¿Quitar la rama «"+r.name+"» con sus "+r.skills.length+" skills?")) return;
     const ids = r.skills.map(s=>s.id);
     st.ramas = st.ramas.filter(x => x.id !== r.id);
     st.ramas.forEach(x => x.skills.forEach(s => s.requires = (s.requires||[]).filter(q => !ids.includes(q.skill))));
@@ -726,13 +906,16 @@ document.addEventListener("click", ev => {
   if(act === "editq") return questForm(b.dataset.q);
   if(act === "delq"){
     const q = st.misiones.find(x => x.id === b.dataset.q);
-    if(!confirm("¿Quitar la misión «"+q.title+"»?")) return;
+    if(!q || !confirm("¿Quitar la misión «"+q.title+"»?")) return;
     st.misiones = st.misiones.filter(x => x.id !== q.id);
     save(); renderQuests(); return;
   }
 });
 
-/* ---------- modal genérico ---------- */
+["exSearch","exRama","exHide"].forEach(id =>
+  document.getElementById(id).addEventListener("input", renderExplore));
+
+/* ---------- modal ---------- */
 const dlg = document.getElementById("dlg");
 let onOk = null;
 function openDlg(title, bodyHTML, handler, okLabel){
@@ -744,8 +927,7 @@ function openDlg(title, bodyHTML, handler, okLabel){
 }
 document.getElementById("dlgForm").addEventListener("submit", ev => {
   if(ev.submitter && ev.submitter.value === "ok" && onOk){
-    const res = onOk();
-    if(res === false){ ev.preventDefault(); return; }
+    if(onOk() === false){ ev.preventDefault(); return; }
   }
   onOk = null;
 });
@@ -759,11 +941,10 @@ const pickedAttrs = () => [...document.querySelectorAll(".pkAttr:checked")].map(
 
 function reqPicker(skillId, requires){
   const others = allSkills().filter(s => s.id !== skillId);
-  const rows = (requires||[]).map((q,i) => reqRow(others, q, i)).join("");
-  return `<div id="reqRows">${rows}</div>
+  return `<div id="reqRows">${(requires||[]).map(q => reqRow(others, q)).join("")}</div>
     <button type="button" class="btn sm" id="bAddReq">+ Requisito</button>`;
 }
-function reqRow(others, q, i){
+function reqRow(others, q){
   return `<div class="row" style="margin-bottom:6px;flex-wrap:nowrap" data-req>
     <select style="flex:1" class="reqSkill">${others.map(s=>`<option value="${s.id}" ${q&&q.skill===s.id?"selected":""}>${esc(s.rama)} · ${esc(s.name)}</option>`).join("")}</select>
     <input type="number" class="reqLvl" min="1" max="${MAXLVL}" value="${q?q.level:3}" style="width:72px">
@@ -771,10 +952,8 @@ function reqRow(others, q, i){
   </div>`;
 }
 document.addEventListener("click", ev => {
-  if(ev.target.id === "bAddReq"){
-    const others = allSkills();
-    document.getElementById("reqRows").insertAdjacentHTML("beforeend", reqRow(others, null, 0));
-  }
+  if(ev.target.id === "bAddReq")
+    document.getElementById("reqRows").insertAdjacentHTML("beforeend", reqRow(allSkills(), null));
   if(ev.target.matches("[data-delreq]")) ev.target.closest("[data-req]").remove();
 });
 const readReqs = () => [...document.querySelectorAll("#reqRows [data-req]")]
@@ -785,12 +964,12 @@ function skillForm(id, ramaId){
   const s = id ? findSkill(id) : null;
   openDlg(s ? "Editar skill" : "Nueva skill", `
     <label for="skName">Nombre</label>
-    <input type="text" id="skName" value="${esc(s?s.name:"")}" placeholder="Kanji intermedio">
+    <input type="text" id="skName" value="${esc(s?s.name:"")}" placeholder="Tallar madera">
     <label for="skRama">Rama</label>
     <select id="skRama">${st.ramas.map(r=>`<option value="${r.id}" ${(s?s.ramaId:ramaId)===r.id?"selected":""}>${esc(r.name)}</option>`).join("")}</select>
     <label for="skLvl">Nivel actual (0 a ${MAXLVL})</label>
     <input type="number" id="skLvl" min="0" max="${MAXLVL}" value="${s?s.level:0}">
-    <label>Atributos que alimenta</label>
+    <label>Qué atributos te sube</label>
     <div>${attrPicker(s?(s.attrs||[]):[])}</div>
     <label>Se desbloquea al tener</label>
     ${reqPicker(id, s?s.requires:[])}
@@ -809,9 +988,9 @@ function skillForm(id, ramaId){
     const targetRama = val("skRama");
     if(s){
       st.ramas.forEach(r => { r.skills = r.skills.filter(x => x.id !== s.id); });
-      (st.ramas.find(r=>r.id===targetRama)||st.ramas[0]).skills.push({...s, ...data});
+      (st.ramas.find(r=>r.id===targetRama)||st.ramas[0]).skills.push(Object.assign({}, s, data));
     }else{
-      (st.ramas.find(r=>r.id===targetRama)||st.ramas[0]).skills.push({id:uid("s"), ...data});
+      (st.ramas.find(r=>r.id===targetRama)||st.ramas[0]).skills.push(Object.assign({id:uid("s")}, data));
     }
     save(); renderAll(); checkMilestones();
   });
@@ -845,12 +1024,76 @@ function questForm(id){
   `, () => {
     const title = val("qTitle").trim();
     if(!title){ alert("Ponle un título a la misión."); return false; }
-    if(q){ Object.assign(q, {chapter:val("qCh").trim(), title, desc:val("qDesc").trim()}); }
+    if(q) Object.assign(q, {chapter:val("qCh").trim(), title, desc:val("qDesc").trim()});
     else st.misiones.push({id:uid("q"), chapter:val("qCh").trim(), title, desc:val("qDesc").trim(), done:false});
     save(); renderQuests();
   });
 }
 
+/* ---------- test inicial ---------- */
+function testForm(){
+  if(!CAT || !Array.isArray(CAT.test) || !CAT.test.length){
+    alert("El test vive en catalogo.json y ese archivo no se pudo leer. Abre la app desde GitHub Pages o desde un servidor local.");
+    return;
+  }
+  const escala = (CAT.escalas && CAT.escalas.dominio) || [{label:"Nada",level:0},{label:"Algo",level:4},{label:"Bien",level:8}];
+  const mine = {};
+  allSkills().forEach(s => { if(s.cat) mine[s.cat] = s.level||0; });
+  const nearest = lvl => {
+    let best = 0, d = 99;
+    escala.forEach((o,i) => { const dd = Math.abs(o.level - lvl); if(dd < d){ d = dd; best = i; } });
+    return best;
+  };
+
+  let body = `<p class="muted">Responde lo que te haga sentido y salta el resto. Lo que digas que manejas queda en tu árbol, con sus pasos previos ya abiertos.</p>`;
+  catRamas().forEach(r => {
+    const qs = CAT.test.filter(t => t.rama === r.id);
+    if(!qs.length) return;
+    body += `<div class="qgroup">${esc(r.icon)} ${esc(r.name)}</div>`;
+    qs.forEach((t,i) => {
+      const c = catSkill(t.skill);
+      if(!c) return;
+      const cur = mine[t.skill];
+      const selIdx = cur === undefined ? 0 : nearest(cur);
+      body += `<div class="qrow">
+        <div class="qq">${esc(t.pregunta)}</div>
+        <select class="tq" data-skill="${esc(t.skill)}">
+          ${escala.map((o,j)=>`<option value="${o.level}" ${j===selIdx?"selected":""}>${esc(o.label)}</option>`).join("")}
+        </select>
+      </div>`;
+    });
+  });
+
+  openDlg("Test inicial", body, () => {
+    const answers = [...document.querySelectorAll(".tq")]
+      .map(s => ({slug:s.dataset.skill, level:+s.value}))
+      .filter(a => a.level > 0);
+    if(!answers.length){
+      st.seen.test = true; save(); renderTestCall();
+      toast("Test", "No marcaste nada. Puedes rehacerlo cuando quieras desde la ficha.");
+      return;
+    }
+    quiet = true;
+    answers.forEach(a => {
+      const id = ensureCatSkill(a.slug, new Set(), []);
+      if(!id) return;
+      const cur = findSkill(id);
+      if((cur.level||0) < a.level) setLevelRaw(id, a.level);
+      raisePrereqs(id);
+    });
+    st.seen.test = true;
+    save(); renderAll(); checkMilestones();
+    quiet = false;
+    const names = answers.map(a => { const c = catSkill(a.slug); return c?c.name:a.slug; });
+    chronicle("El máster te mide",
+      "Te mira de arriba a abajo y anota lo que ya traes puesto: " +
+      names.slice(0,4).join(", ") + (names.length>4 ? " y " + (names.length-4) + " cosas más" : "") +
+      ". La partida no empieza en cero.");
+    renderAll();
+  }, "Fijar mi ficha");
+}
+
+/* ---------- personaje y datos ---------- */
 document.getElementById("bEditChar").onclick = () => {
   openDlg("Personaje", `
     <label for="cName">Nombre</label>
@@ -876,6 +1119,7 @@ document.getElementById("bEditChar").onclick = () => {
 };
 document.getElementById("bAddBranch").onclick = () => branchForm(null);
 document.getElementById("bAddQuest").onclick = () => questForm(null);
+document.getElementById("bOwnSkill").onclick = () => skillForm(null, (st.ramas[0]||{}).id);
 document.getElementById("bClearLog").onclick = () => {
   if(!confirm("¿Borrar la crónica? Los niveles y misiones no se tocan.")) return;
   st.log = []; save(); renderLog();
@@ -890,16 +1134,16 @@ document.getElementById("bRoll").onclick = () => {
   const dc = +val("dDC");
   const sel = val("dMod");
   const sc = attrScores();
-  let mod = 0, source = "sin bonificador", detail = "";
+  let mod = 0, detail = "";
   if(sel.startsWith("a:")){
     const k = sel.slice(2);
-    mod = modOf(sc[k]); source = ATTRS[k][0];
-    detail = `${source} ${sc[k]} (${fmt(mod)})`;
+    mod = modOf(sc[k]);
+    detail = `${ATTRS[k][0]} ${sc[k]} (${fmt(mod)})`;
   }else if(sel.startsWith("s:")){
     const s = findSkill(sel.slice(2));
     if(s){
       const b = skillBonus(s, sc);
-      mod = b.total; source = s.name;
+      mod = b.total;
       detail = `${s.name}: competencia ${fmt(b.prof)} + ${b.attr?ATTRS[b.attr][0]:"atributo"} ${fmt(b.attrMod)}`;
     }
   }
@@ -912,13 +1156,13 @@ document.getElementById("bRoll").onclick = () => {
     die.textContent = 1 + Math.floor(Math.random()*20);
     if(++ticks > 16){
       clearInterval(spin);
-      settle(d, mod, dc, source, detail, die);
+      settle(d, mod, dc, detail, die);
       rolling = false;
     }
   }, 55);
 };
 
-function settle(d, mod, dc, source, detail, die){
+function settle(d, mod, dc, detail, die){
   const total = d + mod;
   const crit = d === 20, fumble = d === 1;
   const win = crit || (!fumble && total >= dc);
@@ -936,7 +1180,7 @@ function settle(d, mod, dc, source, detail, die){
   document.getElementById("dCalc").textContent =
     `${d} ${fmt(mod)} = ${total} contra CD ${dc}` + (detail ? " · " + detail : "");
   const decision = val("dDecision").trim();
-  st.rolls.unshift({id:uid("t"), when:Date.now(), decision, die:d, mod, total, dc, win, label, source});
+  st.rolls.unshift({id:uid("t"), when:Date.now(), decision, die:d, mod, total, dc, win, label});
   st.rolls = st.rolls.slice(0,40);
   save(); renderRolls();
   if(crit || fumble){
@@ -946,7 +1190,7 @@ function settle(d, mod, dc, source, detail, die){
   }
 }
 
-/* ---------- datos ---------- */
+/* ---------- copias ---------- */
 document.getElementById("bExport").onclick = () => {
   const blob = new Blob([JSON.stringify(st, null, 2)], {type:"application/json"});
   const a = document.createElement("a");
@@ -965,9 +1209,11 @@ document.getElementById("fileIn").onchange = ev => {
       const d = JSON.parse(fr.result);
       if(!d || !Array.isArray(d.ramas)) throw 0;
       if(!confirm("Esto reemplaza lo que tienes guardado. ¿Seguir?")) return;
-      st = d; st.log = st.log||[]; st.rolls = st.rolls||[];
-      st.seen = st.seen||{lvl:0, attrs:{}, unlocked:[]};
-      save(); renderAll();
+      st = d;
+      st.log = st.log||[]; st.rolls = st.rolls||[];
+      st.seen = st.seen||{lvl:0, attrs:{}, unlocked:[], test:false};
+      st.seen.unlocked = st.seen.unlocked||[]; st.seen.attrs = st.seen.attrs||{};
+      linkCatalog(); save(); renderAll();
       toast("Datos", "Copia importada.");
     }catch(e){ alert("Ese archivo no es una copia válida."); }
   };
@@ -976,7 +1222,8 @@ document.getElementById("fileIn").onchange = ev => {
 };
 document.getElementById("bReset").onclick = () => {
   if(!confirm("¿Borrar personaje, skills, misiones y crónica, y volver a empezar?")) return;
-  st = seed(); save(); renderAll(); checkMilestones();
+  st = seed(); treeDrawn = false;
+  linkCatalog(); save(); renderAll(); checkMilestones();
 };
 
 /* ---------- navegación ---------- */
@@ -996,6 +1243,7 @@ allSkills().forEach(s => {
   if((s.requires||[]).length && unlockState(s).open && !st.seen.unlocked.includes(s.id)) st.seen.unlocked.push(s.id);
 });
 save();
+loadCatalog();
 </script>
 </body>
 </html>
