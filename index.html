@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0a07">
+<title>Crónica de Mauri</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<style>
+:root{
+  --bg:#0d0a07; --bg2:#16110c; --panel:#1d1711; --panel2:#262017;
+  --line:#3a2f21; --gold:#c9a227; --gold2:#e8c75a; --ink:#e8dfcf;
+  --dim:#9c8f7a; --red:#9b2c22; --green:#4c7a3f; --blue:#3f5c7a;
+  --rad:10px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(ellipse at 50% -10%, #2a1f12 0%, transparent 60%);
+  color:var(--ink);
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  font-size:16px; line-height:1.45;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+  overscroll-behavior-y:contain;
+}
+h1,h2,h3{font-weight:normal;letter-spacing:.02em;margin:0}
+button{font-family:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px}
+
+/* ---------- cabecera ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(#14100b,#14100bee);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(6px);
+  padding:10px 14px calc(10px + env(safe-area-inset-top)) 14px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+}
+.hdr{display:flex;align-items:center;gap:10px}
+.crest{
+  width:40px;height:40px;flex:0 0 40px;border-radius:50%;
+  border:1px solid var(--gold);display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 25%, #3a2d18, #16110c);
+  font-size:20px
+}
+.hdr h1{font-size:19px;color:var(--gold2)}
+.hdr .sub{font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.lvlbadge{margin-left:auto;text-align:center;border:1px solid var(--line);border-radius:var(--rad);padding:3px 9px;background:var(--panel)}
+.lvlbadge b{display:block;font-size:19px;color:var(--gold2);line-height:1}
+.lvlbadge span{font-size:9px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- layout ---------- */
+main{padding:14px;max-width:760px;margin:0 auto}
+.view{display:none;animation:fade .25s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:14px;margin-bottom:12px}
+.card.tight{padding:10px 12px}
+.card h2{font-size:15px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px}
+.card h2 .act{margin-left:auto;font-size:11px;letter-spacing:0;text-transform:none}
+.muted{color:var(--dim);font-size:13px}
+hr.rule{border:0;border-top:1px solid var(--line);margin:12px 0}
+
+/* ---------- botones ---------- */
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 13px;font-size:14px}
+.btn:active{transform:scale(.97)}
+.btn.gold{border-color:var(--gold);color:var(--gold2);background:#241c10}
+.btn.sm{padding:5px 9px;font-size:12px}
+.btn.danger{border-color:#6b2b22;color:#e49b90}
+.btn.block{display:block;width:100%;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ---------- atributos ---------- */
+.attrs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.attr{background:var(--panel2);border:1px solid var(--line);border-radius:var(--rad);padding:9px 4px;text-align:center;position:relative;overflow:hidden}
+.attr .ab{font-size:10px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.attr .sc{font-size:26px;color:var(--gold2);line-height:1.1}
+.attr .md{font-size:12px;color:var(--ink)}
+.attr .nm{font-size:10px;color:var(--dim);margin-top:2px}
+.attr.up{animation:pulse 1.2s ease}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #c9a22799}60%{box-shadow:0 0 0 14px #c9a22700}100%{box-shadow:0 0 0 0 #c9a22700}}
+
+/* ---------- skills ---------- */
+.branch{margin-bottom:12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);overflow:hidden}
+.branch > summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;align-items:center;gap:10px;background:var(--panel2)}
+.branch > summary::-webkit-details-marker{display:none}
+.branch .bi{font-size:20px}
+.branch .bn{font-size:15px;color:var(--gold2)}
+.branch .bc{margin-left:auto;font-size:11px;color:var(--dim)}
+.branch .body{padding:6px 10px 12px}
+
+.skill{border-top:1px solid var(--line);padding:11px 4px}
+.skill:first-child{border-top:0}
+.skill .top{display:flex;align-items:baseline;gap:8px}
+.skill .sn{font-size:15px}
+.skill .sl{margin-left:auto;font-size:12px;color:var(--gold2);white-space:nowrap}
+.skill .tags{font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.pips{display:flex;gap:4px;margin:8px 0 6px;flex-wrap:wrap}
+.pip{width:22px;height:22px;border:1px solid var(--line);border-radius:4px;background:var(--bg2);
+  display:grid;place-items:center;font-size:10px;color:#6b5f4d;padding:0}
+.pip.fill{background:linear-gradient(#e8c75a,#a8831c);border-color:var(--gold2);color:#2a1f08}
+.skill.locked{opacity:.55}
+.skill .lockmsg{font-size:11px;color:#c08b4a;margin-top:4px}
+.skill .ctr{display:flex;gap:6px;align-items:center;margin-top:4px}
+
+/* ---------- misiones ---------- */
+.quest{border:1px solid var(--line);border-radius:var(--rad);background:var(--panel);padding:12px;margin-bottom:10px}
+.quest.done{opacity:.6}
+.quest .qt{font-size:16px;color:var(--gold2);display:flex;gap:8px;align-items:baseline}
+.quest.done .qt{text-decoration:line-through}
+.quest .ch{font-size:10px;color:var(--dim);letter-spacing:.14em;text-transform:uppercase}
+.quest p{margin:6px 0 8px;font-size:14px;color:#cdc2ad}
+
+/* ---------- dado ---------- */
+.d20wrap{text-align:center;padding:10px 0}
+.d20{
+  width:132px;height:132px;margin:0 auto;display:grid;place-items:center;
+  font-size:46px;color:#2a1f08;position:relative;
+  clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+  background:linear-gradient(160deg,#e8c75a,#9a7a18 60%,#6d5510);
+  text-shadow:0 1px 0 #f3e2a8;
+}
+.d20.rolling{animation:tumble .5s linear infinite}
+@keyframes tumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(.92)}100%{transform:rotate(360deg) scale(1)}}
+.d20.crit20{background:linear-gradient(160deg,#fff1b8,#e8c75a 50%,#c9a227);animation:critglow 1s ease 2}
+.d20.crit1{background:linear-gradient(160deg,#e08a7a,#9b2c22 60%,#5e1a14);color:#ffe7e2;animation:critshake .5s ease 2}
+@keyframes critglow{0%,100%{filter:drop-shadow(0 0 0 #e8c75a)}50%{filter:drop-shadow(0 0 26px #e8c75a)}}
+@keyframes critshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px) rotate(-5deg)}60%{transform:translateX(9px) rotate(5deg)}}
+.flash{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0}
+.flash.go{animation:fl .9s ease}
+@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+.verdict{font-size:20px;margin-top:10px}
+.verdict.ok{color:var(--gold2)}
+.verdict.no{color:#e49b90}
+.calc{font-size:13px;color:var(--dim);margin-top:4px}
+
+/* ---------- diario ---------- */
+.log{border-left:2px solid var(--line);padding-left:12px;margin-left:4px}
+.entry{margin-bottom:14px;position:relative}
+.entry::before{content:"";position:absolute;left:-17px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--gold);border:1px solid var(--bg)}
+.entry .when{font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.entry .txt{font-size:14px;color:#d8cdb8;font-style:italic}
+
+/* ---------- formularios ---------- */
+label{display:block;font-size:11px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:10px 0 4px}
+input[type=text],input[type=number],select,textarea{
+  width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;
+  padding:10px;color:var(--ink);
+}
+textarea{min-height:70px;resize:vertical}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);
+  text-transform:none;letter-spacing:0;background:var(--panel2);border:1px solid var(--line);
+  border-radius:20px;padding:5px 11px;margin:0 6px 6px 0}
+.chk input{accent-color:var(--gold)}
+
+/* ---------- modal ---------- */
+dialog{
+  border:1px solid var(--gold);border-radius:12px;background:var(--panel);color:var(--ink);
+  padding:0;width:min(560px,94vw);max-height:88vh;
+}
+dialog::backdrop{background:#000c;backdrop-filter:blur(2px)}
+.dlg-h{padding:13px 16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--gold2);
+  letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center}
+.dlg-b{padding:14px 16px;overflow:auto;max-height:62vh}
+.dlg-f{padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+
+/* ---------- nav ---------- */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:#14100bf2;border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);backdrop-filter:blur(8px);
+}
+nav button{background:none;border:0;padding:9px 0 10px;display:grid;gap:2px;justify-items:center;color:var(--dim)}
+nav button .ic{font-size:19px;line-height:1}
+nav button .lb{font-size:10px;letter-spacing:.04em}
+nav button.on{color:var(--gold2)}
+nav button.on .ic{filter:drop-shadow(0 0 7px #c9a22799)}
+
+/* ---------- aviso del máster ---------- */
+#toasts{position:fixed;left:10px;right:10px;top:calc(68px + env(safe-area-inset-top));z-index:70;display:grid;gap:8px;pointer-events:none}
+.toast{
+  border:1px solid var(--gold);border-radius:var(--rad);
+  background:linear-gradient(#241c10,#16110c);
+  padding:11px 13px;font-size:14px;font-style:italic;color:#eadfc4;
+  box-shadow:0 8px 24px #000a;animation:tin .35s ease;
+}
+.toast b{font-style:normal;color:var(--gold2);display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:3px}
+.toast.out{animation:tout .4s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(-12px)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <div class="crest">🎲</div>
+    <div>
+      <h1 id="hName">Mauri</h1>
+      <div class="sub" id="hClass">Aventurero</div>
+    </div>
+    <div class="lvlbadge"><b id="hLvl">1</b><span>Nivel</span></div>
+  </div>
+</header>
+
+<main>
+  <!-- ======== FICHA ======== -->
+  <section class="view on" id="v-ficha">
+    <div class="card">
+      <h2>Ficha del personaje <button class="btn sm act" id="bEditChar">Editar</button></h2>
+      <div class="row" style="align-items:center;gap:12px">
+        <div class="crest" style="width:56px;height:56px;flex:0 0 56px;font-size:28px" id="fPortrait">🧙</div>
+        <div>
+          <div style="font-size:20px;color:var(--gold2)" id="fName">Mauri</div>
+          <div class="muted" id="fClass">Aventurero</div>
+        </div>
+      </div>
+      <p class="muted" id="fConcept" style="margin:10px 0 0"></p>
+      <hr class="rule">
+      <div class="muted" id="fXp"></div>
+    </div>
+
+    <div class="card">
+      <h2>Atributos</h2>
+      <div class="attrs" id="attrGrid"></div>
+      <p class="muted" style="margin:10px 0 0">Suben solos con los niveles de tus skills. Base 8; cada 2 puntos de aprendizaje en una rama de ese atributo suman 1.</p>
+    </div>
+
+    <div class="card">
+      <h2>Resumen</h2>
+      <div id="fSummary"></div>
+    </div>
+
+    <div class="card tight">
+      <h2>Datos</h2>
+      <div class="row">
+        <button class="btn sm" id="bExport">Exportar copia</button>
+        <button class="btn sm" id="bImport">Importar copia</button>
+        <button class="btn sm danger" id="bReset">Reiniciar todo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SKILLS ======== -->
+  <section class="view" id="v-skills">
+    <div class="card tight">
+      <h2>Árbol de skills
+        <button class="btn sm act gold" id="bAddBranch">+ Rama</button>
+      </h2>
+      <p class="muted" style="margin:0">Pon el nivel que sientas que tienes, de 0 a 10. Las skills bloqueadas se abren al cumplir sus requisitos.</p>
+    </div>
+    <div id="treeWrap"></div>
+  </section>
+
+  <!-- ======== MISIONES ======== -->
+  <section class="view" id="v-misiones">
+    <div class="card tight">
+      <h2>Misiones de la historia
+        <button class="btn sm act gold" id="bAddQuest">+ Misión</button>
+      </h2>
+      <p class="muted" style="margin:0">Las metas grandes de tu vida, como capítulos.</p>
+    </div>
+    <div id="questWrap"></div>
+  </section>
+
+  <!-- ======== DADO ======== -->
+  <section class="view" id="v-dado">
+    <div class="card">
+      <h2>Tirada de habilidad</h2>
+      <label for="dDecision">¿Qué estás decidiendo?</label>
+      <input type="text" id="dDecision" placeholder="¿Salgo a fotografiar la luna esta noche?">
+      <label for="dDC">Dificultad</label>
+      <select id="dDC">
+        <option value="5">Trivial (CD 5)</option>
+        <option value="10" selected>Fácil (CD 10)</option>
+        <option value="15">Media (CD 15)</option>
+        <option value="20">Difícil (CD 20)</option>
+        <option value="25">Casi imposible (CD 25)</option>
+      </select>
+      <label for="dMod">Con qué lo intentas</label>
+      <select id="dMod"></select>
+      <div class="d20wrap">
+        <div class="d20" id="d20">20</div>
+        <div class="verdict" id="dVerdict"></div>
+        <div class="calc" id="dCalc"></div>
+      </div>
+      <button class="btn gold block" id="bRoll">Tirar el d20</button>
+      <p class="muted" style="margin-top:10px">Solo para decisiones sin peso. Lo importante no se tira a los dados.</p>
+    </div>
+    <div class="card tight">
+      <h2>Últimas tiradas</h2>
+      <div id="rollLog" class="muted">Todavía no tiraste.</div>
+    </div>
+  </section>
+
+  <!-- ======== DIARIO ======== -->
+  <section class="view" id="v-diario">
+    <div class="card">
+      <h2>Crónica del máster <button class="btn sm act" id="bClearLog">Limpiar</button></h2>
+      <div class="log" id="logWrap"></div>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button data-view="ficha" class="on"><span class="ic">🛡️</span><span class="lb">Ficha</span></button>
+  <button data-view="skills"><span class="ic">🌳</span><span class="lb">Skills</span></button>
+  <button data-view="misiones"><span class="ic">📜</span><span class="lb">Misiones</span></button>
+  <button data-view="dado"><span class="ic">🎲</span><span class="lb">Dado</span></button>
+  <button data-view="diario"><span class="ic">📖</span><span class="lb">Crónica</span></button>
+</nav>
+
+<div class="flash" id="flash"></div>
+<div id="toasts"></div>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <div class="dlg-h" id="dlgTitle">—</div>
+    <div class="dlg-b" id="dlgBody"></div>
+    <div class="dlg-f">
+      <button class="btn" value="cancel" type="submit">Cancelar</button>
+      <button class="btn gold" value="ok" type="submit" id="dlgOk">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<input type="file" id="fileIn" accept="application/json" hidden>
+
+<script>
+"use strict";
+const KEY = "vidarol.v1";
+const MAXLVL = 10;
+const ATTRS = {
+  FUE:["Fuerza","FUE"], DES:["Destreza","DES"], CON:["Constitución","CON"],
+  INT:["Inteligencia","INT"], SAB:["Sabiduría","SAB"], CAR:["Carisma","CAR"]
+};
+const uid = p => p + Math.random().toString(36).slice(2,8);
+
+/* ---------- estado inicial ---------- */
+function seed(){
+  const S = (name, attrs, level, requires) => ({id:uid("s"), name, attrs, level:level||0, requires:requires||[], note:""});
+  const ramas = [
+    {id:"r_idi", icon:"🗣️", name:"Idiomas", skills:[
+      S("Hiragana", ["INT"], 0),
+      S("Katakana", ["INT"], 0),
+      S("Kanji básico", ["INT","SAB"], 0, [{skill:"Hiragana", level:5},{skill:"Katakana", level:5}]),
+      S("Conversación en japonés", ["CAR","INT"], 0, [{skill:"Hiragana", level:3}])
+    ]},
+    {id:"r_mus", icon:"🎵", name:"Música", skills:[
+      S("Leer partituras", ["INT"], 0),
+      S("Ritmo", ["DES"], 0),
+      S("Un instrumento", ["DES","CAR"], 0, [{skill:"Leer partituras", level:4}])
+    ]},
+    {id:"r_cie", icon:"🔭", name:"Cielo y naturaleza", skills:[
+      S("Astrofotografía", ["SAB","INT"], 0),
+      S("Aves", ["SAB"], 0),
+      S("Plantas e insectos", ["SAB"], 0)
+    ]},
+    {id:"r_cre", icon:"🎨", name:"Creación", skills:[
+      S("Diseño de juegos de mesa", ["INT","CAR"], 0),
+      S("Ilustración", ["DES"], 0),
+      S("Journaling", ["SAB"], 0)
+    ]},
+    {id:"r_tec", icon:"⚙️", name:"Técnica", skills:[
+      S("Programación", ["INT"], 0),
+      S("Electrónica", ["INT","DES"], 0),
+      S("Domótica", ["INT"], 0, [{skill:"Programación", level:3},{skill:"Electrónica", level:3}])
+    ]},
+    {id:"r_cue", icon:"💪", name:"Cuerpo", skills:[
+      S("Fuerza", ["FUE"], 0),
+      S("Escalada", ["FUE","DES"], 0),
+      S("Vóley", ["DES","CON"], 0)
+    ]},
+    {id:"r_dia", icon:"🏠", name:"Vida diaria", skills:[
+      S("Cocina vegetariana", ["CON","SAB"], 0),
+      S("Manejo", ["DES"], 0),
+      S("Bricolaje", ["FUE","DES"], 0)
+    ]}
+  ];
+  // los requisitos se guardan por id, no por nombre
+  const byName = {};
+  ramas.forEach(r => r.skills.forEach(s => byName[s.name] = s.id));
+  ramas.forEach(r => r.skills.forEach(s => s.requires = s.requires.map(q => ({skill: byName[q.skill], level: q.level}))));
+  return {
+    char:{name:"Mauri", clase:"Erudito errante", portrait:"🧙", concept:"Aprende de todo un poco y anota lo que encuentra."},
+    ramas,
+    misiones:[
+      {id:uid("q"), chapter:"Capítulo I", title:"Leer un manga entero en japonés", desc:"Sin diccionario al lado, aunque sea uno fácil.", done:false},
+      {id:uid("q"), chapter:"Capítulo I", title:"Tocar una canción completa de memoria", desc:"De principio a fin, sin parar a mirar la partitura.", done:false}
+    ],
+    log:[], rolls:[], seen:{lvl:0, attrs:{}, unlocked:[]}
+  };
+}
+
+let st = load();
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return seed();
+    const d = JSON.parse(raw);
+    if(!d || !Array.isArray(d.ramas)) return seed();
+    d.log = d.log||[]; d.rolls = d.rolls||[];
+    d.seen = d.seen||{lvl:0, attrs:{}, unlocked:[]};
+    d.seen.unlocked = d.seen.unlocked||[];
+    d.seen.attrs = d.seen.attrs||{};
+    return d;
+  }catch(e){ return seed(); }
+}
+let saveTimer;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(()=>{
+    try{ localStorage.setItem(KEY, JSON.stringify(st)); }
+    catch(e){ toast("Aviso", "No se pudo guardar en este navegador."); }
+  }, 120);
+}
+
+/* ---------- cálculos ---------- */
+const allSkills = () => st.ramas.flatMap(r => r.skills.map(s => ({...s, rama:r.name, ramaId:r.id})));
+const findSkill = id => allSkills().find(s => s.id === id);
+
+function attrScores(){
+  const pts = {}; Object.keys(ATTRS).forEach(k => pts[k]=0);
+  allSkills().forEach(s => {
+    const list = (s.attrs||[]).filter(a => pts[a] !== undefined);
+    if(!list.length) return;
+    list.forEach(a => pts[a] += (s.level||0) / list.length);
+  });
+  const out = {};
+  Object.keys(ATTRS).forEach(k => out[k] = Math.min(20, 8 + Math.floor(pts[k]/2)));
+  return out;
+}
+const modOf = score => Math.floor((score-10)/2);
+const fmt = n => (n>=0?"+":"") + n;
+const totalLevels = () => allSkills().reduce((a,s)=>a+(s.level||0), 0);
+const charLevel = () => Math.max(1, Math.min(20, 1 + Math.floor(totalLevels()/5)));
+
+function unlockState(s){
+  const reqs = s.requires||[];
+  if(!reqs.length) return {open:true, missing:[]};
+  const missing = reqs.filter(q => {
+    const t = findSkill(q.skill);
+    return !t || (t.level||0) < q.level;
+  }).map(q => {
+    const t = findSkill(q.skill);
+    return (t ? t.name : "skill borrada") + " nivel " + q.level;
+  });
+  return {open: missing.length===0, missing};
+}
+
+/* ---------- narración ---------- */
+const V_LEVEL = [
+  'Las horas dedicadas a {s} dejan marca. Ahora llegas al nivel {n}: lo que antes costaba, hoy sale casi solo.',
+  'El máster anota en su libreta: "{p} practicó {s} hasta que dejó de ser esfuerzo". Nivel {n}.',
+  'Algo encaja mientras trabajas en {s}. Nivel {n}. La próxima vez vas a notar la diferencia.',
+  'Subes a nivel {n} en {s}. No hubo público ni aplausos, pero el avance quedó.',
+  'Nivel {n} en {s}. Lo que al principio parecía ajeno ya responde a tus manos.'
+];
+const V_UNLOCK = [
+  'Se abre un camino nuevo: {s} ya está a tu alcance.',
+  'El máster sonríe: "Lo que aprendiste antes te abre la puerta de {s}".',
+  'Con lo que llevas andado, {s} deja de estar fuera de tu alcance.'
+];
+const V_QUEST = [
+  'Cierra un capítulo: {q}. El máster hace una pausa antes de seguir leyendo.',
+  '"{q}", dice el máster, "queda cumplido". La historia avanza.',
+  'Tachas {q} de la lista. Lo que viene después todavía no está escrito.'
+];
+const V_CHARLVL = [
+  'Alcanzas el nivel {n}. La suma de todo lo aprendido ya pesa.',
+  'Nivel {n}. El máster te mira distinto que al empezar la partida.'
+];
+const V_ATTR = [
+  'Tu {a} sube a {n}. Se nota en cómo te paras frente a las cosas.',
+  'El máster corrige la ficha: {a} ahora es {n}.'
+];
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function speak(tpl, vars){
+  let t = pick(tpl);
+  Object.entries(vars).forEach(([k,v]) => t = t.split("{"+k+"}").join(v));
+  return t;
+}
+function chronicle(kind, text){
+  st.log.unshift({id:uid("l"), when:Date.now(), kind, text});
+  st.log = st.log.slice(0,200);
+  toast(kind, text);
+  save();
+}
+function toast(kind, text){
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.innerHTML = "<b></b><span></span>";
+  el.querySelector("b").textContent = kind;
+  el.querySelector("span").textContent = text;
+  document.getElementById("toasts").appendChild(el);
+  setTimeout(()=>{ el.classList.add("out"); setTimeout(()=>el.remove(), 400); }, 5200);
+}
+
+/* detecta y narra todo lo que cambió desde la última revisión */
+function checkMilestones(){
+  const lvl = charLevel();
+  if(lvl > (st.seen.lvl||0)){
+    if(st.seen.lvl) chronicle("Subiste de nivel", speak(V_CHARLVL, {n:lvl}));
+    st.seen.lvl = lvl;
+  }
+  const sc = attrScores();
+  Object.keys(sc).forEach(k => {
+    const prev = st.seen.attrs[k];
+    if(prev !== undefined && sc[k] > prev){
+      chronicle("Atributo", speak(V_ATTR, {a:ATTRS[k][0], n:sc[k]}));
+      const node = document.querySelector('.attr[data-a="'+k+'"]');
+      if(node){ node.classList.remove("up"); void node.offsetWidth; node.classList.add("up"); }
+    }
+    st.seen.attrs[k] = sc[k];
+  });
+  allSkills().forEach(s => {
+    if(!(s.requires||[]).length) return;
+    const open = unlockState(s).open;
+    const known = st.seen.unlocked.includes(s.id);
+    if(open && !known){
+      st.seen.unlocked.push(s.id);
+      chronicle("Desbloqueo", speak(V_UNLOCK, {s:s.name}));
+    }else if(!open && known){
+      st.seen.unlocked = st.seen.unlocked.filter(x => x !== s.id);
+    }
+  });
+  save();
+}
+
+/* ---------- render ---------- */
+function renderAll(){ renderHeader(); renderFicha(); renderTree(); renderQuests(); renderModOptions(); renderRolls(); renderLog(); }
+
+function renderHeader(){
+  document.getElementById("hName").textContent = st.char.name || "Sin nombre";
+  document.getElementById("hClass").textContent = st.char.clase || "";
+  document.getElementById("hLvl").textContent = charLevel();
+  document.querySelector(".crest").textContent = st.char.portrait || "🎲";
+}
+
+function renderFicha(){
+  document.getElementById("fName").textContent = st.char.name || "Sin nombre";
+  document.getElementById("fClass").textContent = st.char.clase || "";
+  document.getElementById("fPortrait").textContent = st.char.portrait || "🧙";
+  document.getElementById("fConcept").textContent = st.char.concept || "";
+  const tot = totalLevels(), lvl = charLevel(), next = lvl*5;
+  document.getElementById("fXp").textContent =
+    tot + " puntos de aprendizaje repartidos · faltan " + Math.max(0, next - tot) + " para el nivel " + (lvl+1);
+
+  const sc = attrScores();
+  document.getElementById("attrGrid").innerHTML = Object.keys(ATTRS).map(k => `
+    <div class="attr" data-a="${k}">
+      <div class="ab">${ATTRS[k][1]}</div>
+      <div class="sc">${sc[k]}</div>
+      <div class="md">${fmt(modOf(sc[k]))}</div>
+      <div class="nm">${ATTRS[k][0]}</div>
+    </div>`).join("");
+
+  const sk = allSkills();
+  const top = sk.filter(s=>s.level>0).sort((a,b)=>b.level-a.level).slice(0,5);
+  const locked = sk.filter(s => !unlockState(s).open);
+  const quests = st.misiones.filter(q=>!q.done).length;
+  document.getElementById("fSummary").innerHTML = `
+    <div class="muted">Skills con avance: ${sk.filter(s=>s.level>0).length} de ${sk.length} · bloqueadas: ${locked.length} · misiones abiertas: ${quests}</div>
+    ${top.length ? "<hr class='rule'>" + top.map(s=>`<div style="display:flex;gap:8px"><span>${esc(s.name)}</span><span style="margin-left:auto;color:var(--gold2)">nivel ${s.level}</span></div>`).join("") : ""}`;
+}
+
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let treeDrawn = false;
+function renderTree(){
+  const open = new Set([...document.querySelectorAll(".branch[open]")].map(d=>d.dataset.id));
+  const openAll = !treeDrawn; treeDrawn = true;
+  document.getElementById("treeWrap").innerHTML = st.ramas.map(r => {
+    const done = r.skills.filter(s=>s.level>0).length;
+    return `<details class="branch" data-id="${r.id}" ${openAll||open.has(r.id)?"open":""}>
+      <summary>
+        <span class="bi">${esc(r.icon||"✦")}</span>
+        <span class="bn">${esc(r.name)}</span>
+        <span class="bc">${done}/${r.skills.length}</span>
+      </summary>
+      <div class="body">
+        ${r.skills.map(s => skillHTML(r, s)).join("") || '<p class="muted" style="padding:8px 4px">Esta rama todavía no tiene skills.</p>'}
+        <div class="row" style="margin-top:10px">
+          <button class="btn sm gold" data-act="addskill" data-r="${r.id}">+ Skill</button>
+          <button class="btn sm" data-act="editbranch" data-r="${r.id}">Editar rama</button>
+          <button class="btn sm danger" data-act="delbranch" data-r="${r.id}">Quitar rama</button>
+        </div>
+      </div>
+    </details>`;
+  }).join("");
+}
+
+function skillHTML(r, s){
+  const u = unlockState(s);
+  const pips = Array.from({length:MAXLVL}, (_,i) =>
+    `<button class="pip ${i < s.level ? "fill":""}" data-act="setlvl" data-s="${s.id}" data-v="${i+1}" title="Nivel ${i+1}">${i+1}</button>`).join("");
+  return `<div class="skill ${u.open?"":"locked"}">
+    <div class="top">
+      <span class="sn">${esc(s.name)}</span>
+      <span class="sl">${u.open ? "nivel "+s.level+" / "+MAXLVL : "🔒 bloqueada"}</span>
+    </div>
+    <div class="tags">${(s.attrs||[]).map(a=>ATTRS[a]?ATTRS[a][1]:a).join(" · ")||"sin atributo"}</div>
+    ${u.open ? `<div class="pips">${pips}</div>` : `<div class="lockmsg">Necesitas: ${u.missing.map(esc).join(" y ")}</div>`}
+    ${s.note ? `<div class="muted">${esc(s.note)}</div>` : ""}
+    <div class="ctr">
+      ${u.open ? `<button class="btn sm" data-act="setlvl" data-s="${s.id}" data-v="0">Reiniciar</button>` : ""}
+      <button class="btn sm" data-act="editskill" data-s="${s.id}">Editar</button>
+      <button class="btn sm danger" data-act="delskill" data-s="${s.id}">Quitar</button>
+    </div>
+  </div>`;
+}
+
+function renderQuests(){
+  const wrap = document.getElementById("questWrap");
+  if(!st.misiones.length){ wrap.innerHTML = '<p class="muted">Todavía no hay misiones. Agrega la primera meta grande.</p>'; return; }
+  wrap.innerHTML = st.misiones.map(q => `
+    <div class="quest ${q.done?"done":""}">
+      <div class="ch">${esc(q.chapter||"")}</div>
+      <div class="qt">${q.done?"✔ ":""}${esc(q.title)}</div>
+      ${q.desc?`<p>${esc(q.desc)}</p>`:""}
+      <div class="row">
+        <button class="btn sm ${q.done?"":"gold"}" data-act="toggleq" data-q="${q.id}">${q.done?"Reabrir":"Completar"}</button>
+        <button class="btn sm" data-act="editq" data-q="${q.id}">Editar</button>
+        <button class="btn sm danger" data-act="delq" data-q="${q.id}">Quitar</button>
+      </div>
+    </div>`).join("");
+}
+
+function renderModOptions(){
+  const sel = document.getElementById("dMod");
+  const prev = sel.value;
+  const sc = attrScores();
+  let html = '<optgroup label="Atributos">';
+  Object.keys(ATTRS).forEach(k => {
+    html += `<option value="a:${k}">${ATTRS[k][0]} (${fmt(modOf(sc[k]))})</option>`;
+  });
+  html += '</optgroup>';
+  st.ramas.forEach(r => {
+    const open = r.skills.filter(s => unlockState(s).open);
+    if(!open.length) return;
+    html += `<optgroup label="${esc(r.name)}">`;
+    open.forEach(s => html += `<option value="s:${s.id}">${esc(s.name)} (${fmt(skillBonus(s, sc).total)})</option>`);
+    html += '</optgroup>';
+  });
+  sel.innerHTML = html;
+  if(prev && sel.querySelector(`option[value="${prev}"]`)) sel.value = prev;
+}
+
+function skillBonus(s, sc){
+  sc = sc || attrScores();
+  const list = (s.attrs||[]).filter(a => ATTRS[a]);
+  const am = list.length ? Math.max(...list.map(a => modOf(sc[a]))) : 0;
+  const prof = Math.floor((s.level||0)/2);
+  return {attrMod:am, prof, total:am+prof, attr:list[0]};
+}
+
+function renderRolls(){
+  const el = document.getElementById("rollLog");
+  if(!st.rolls.length){ el.textContent = "Todavía no tiraste."; return; }
+  el.innerHTML = st.rolls.slice(0,8).map(r => `
+    <div style="padding:7px 0;border-top:1px solid var(--line)">
+      <div style="color:var(--ink);font-size:14px">${esc(r.decision||"Sin anotar")}</div>
+      <div class="muted">${r.die}${r.mod>=0?"+":""}${r.mod} = ${r.total} contra CD ${r.dc} · <span style="color:${r.win?"var(--gold2)":"#e49b90"}">${esc(r.label)}</span></div>
+    </div>`).join("");
+}
+
+function renderLog(){
+  const el = document.getElementById("logWrap");
+  if(!st.log.length){ el.innerHTML = '<p class="muted">El máster todavía no escribió nada. Sube una skill y vuelve.</p>'; return; }
+  el.innerHTML = st.log.map(e => `
+    <div class="entry">
+      <div class="when">${esc(e.kind)} · ${new Date(e.when).toLocaleDateString("es-CL",{day:"numeric",month:"short",year:"numeric"})}</div>
+      <div class="txt">${esc(e.text)}</div>
+    </div>`).join("");
+}
+
+/* ---------- acciones del árbol ---------- */
+function setLevel(id, v){
+  for(const r of st.ramas){
+    const s = r.skills.find(x => x.id === id);
+    if(!s) continue;
+    const before = s.level||0;
+    s.level = (before === v) ? v-1 : v;
+    if(s.level < 0) s.level = 0;
+    if(s.level > before) chronicle("Nivel", speak(V_LEVEL, {s:s.name, n:s.level, p:st.char.name||"El personaje"}));
+    save(); renderAll(); checkMilestones(); renderFicha();
+    return;
+  }
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("[data-act]");
+  if(!b) return;
+  const act = b.dataset.act;
+  if(act === "setlvl") return setLevel(b.dataset.s, +b.dataset.v);
+  if(act === "editskill") return skillForm(b.dataset.s);
+  if(act === "addskill") return skillForm(null, b.dataset.r);
+  if(act === "delskill"){
+    const s = findSkill(b.dataset.s);
+    if(!confirm("¿Quitar la skill «"+s.name+"»?")) return;
+    st.ramas.forEach(r => {
+      r.skills = r.skills.filter(x => x.id !== s.id);
+      r.skills.forEach(x => x.requires = (x.requires||[]).filter(q => q.skill !== s.id));
+    });
+    save(); renderAll(); return;
+  }
+  if(act === "editbranch") return branchForm(b.dataset.r);
+  if(act === "delbranch"){
+    const r = st.ramas.find(x => x.id === b.dataset.r);
+    if(!confirm("¿Quitar la rama «"+r.name+"» con sus "+r.skills.length+" skills?")) return;
+    const ids = r.skills.map(s=>s.id);
+    st.ramas = st.ramas.filter(x => x.id !== r.id);
+    st.ramas.forEach(x => x.skills.forEach(s => s.requires = (s.requires||[]).filter(q => !ids.includes(q.skill))));
+    save(); renderAll(); return;
+  }
+  if(act === "toggleq"){
+    const q = st.misiones.find(x => x.id === b.dataset.q);
+    q.done = !q.done;
+    if(q.done) chronicle("Misión cumplida", speak(V_QUEST, {q:q.title}));
+    save(); renderQuests(); renderFicha(); return;
+  }
+  if(act === "editq") return questForm(b.dataset.q);
+  if(act === "delq"){
+    const q = st.misiones.find(x => x.id === b.dataset.q);
+    if(!confirm("¿Quitar la misión «"+q.title+"»?")) return;
+    st.misiones = st.misiones.filter(x => x.id !== q.id);
+    save(); renderQuests(); return;
+  }
+});
+
+/* ---------- modal genérico ---------- */
+const dlg = document.getElementById("dlg");
+let onOk = null;
+function openDlg(title, bodyHTML, handler, okLabel){
+  document.getElementById("dlgTitle").textContent = title;
+  document.getElementById("dlgBody").innerHTML = bodyHTML;
+  document.getElementById("dlgOk").textContent = okLabel || "Guardar";
+  onOk = handler;
+  dlg.showModal();
+}
+document.getElementById("dlgForm").addEventListener("submit", ev => {
+  if(ev.submitter && ev.submitter.value === "ok" && onOk){
+    const res = onOk();
+    if(res === false){ ev.preventDefault(); return; }
+  }
+  onOk = null;
+});
+const val = id => (document.getElementById(id)||{}).value || "";
+
+function attrPicker(selected){
+  return Object.keys(ATTRS).map(k =>
+    `<label class="chk"><input type="checkbox" class="pkAttr" value="${k}" ${selected.includes(k)?"checked":""}> ${ATTRS[k][0]}</label>`).join("");
+}
+const pickedAttrs = () => [...document.querySelectorAll(".pkAttr:checked")].map(i=>i.value);
+
+function reqPicker(skillId, requires){
+  const others = allSkills().filter(s => s.id !== skillId);
+  const rows = (requires||[]).map((q,i) => reqRow(others, q, i)).join("");
+  return `<div id="reqRows">${rows}</div>
+    <button type="button" class="btn sm" id="bAddReq">+ Requisito</button>`;
+}
+function reqRow(others, q, i){
+  return `<div class="row" style="margin-bottom:6px;flex-wrap:nowrap" data-req>
+    <select style="flex:1" class="reqSkill">${others.map(s=>`<option value="${s.id}" ${q&&q.skill===s.id?"selected":""}>${esc(s.rama)} · ${esc(s.name)}</option>`).join("")}</select>
+    <input type="number" class="reqLvl" min="1" max="${MAXLVL}" value="${q?q.level:3}" style="width:72px">
+    <button type="button" class="btn sm danger" data-delreq>×</button>
+  </div>`;
+}
+document.addEventListener("click", ev => {
+  if(ev.target.id === "bAddReq"){
+    const others = allSkills();
+    document.getElementById("reqRows").insertAdjacentHTML("beforeend", reqRow(others, null, 0));
+  }
+  if(ev.target.matches("[data-delreq]")) ev.target.closest("[data-req]").remove();
+});
+const readReqs = () => [...document.querySelectorAll("#reqRows [data-req]")]
+  .map(r => ({skill: r.querySelector(".reqSkill").value, level: Math.max(1, +r.querySelector(".reqLvl").value||1)}))
+  .filter(q => q.skill);
+
+function skillForm(id, ramaId){
+  const s = id ? findSkill(id) : null;
+  openDlg(s ? "Editar skill" : "Nueva skill", `
+    <label for="skName">Nombre</label>
+    <input type="text" id="skName" value="${esc(s?s.name:"")}" placeholder="Kanji intermedio">
+    <label for="skRama">Rama</label>
+    <select id="skRama">${st.ramas.map(r=>`<option value="${r.id}" ${(s?s.ramaId:ramaId)===r.id?"selected":""}>${esc(r.name)}</option>`).join("")}</select>
+    <label for="skLvl">Nivel actual (0 a ${MAXLVL})</label>
+    <input type="number" id="skLvl" min="0" max="${MAXLVL}" value="${s?s.level:0}">
+    <label>Atributos que alimenta</label>
+    <div>${attrPicker(s?(s.attrs||[]):[])}</div>
+    <label>Se desbloquea al tener</label>
+    ${reqPicker(id, s?s.requires:[])}
+    <label for="skNote">Nota</label>
+    <input type="text" id="skNote" value="${esc(s?s.note:"")}" placeholder="Opcional">
+  `, () => {
+    const name = val("skName").trim();
+    if(!name){ alert("Ponle un nombre a la skill."); return false; }
+    const data = {
+      name,
+      level: Math.max(0, Math.min(MAXLVL, +val("skLvl")||0)),
+      attrs: pickedAttrs(),
+      requires: readReqs().filter(q => q.skill !== id),
+      note: val("skNote").trim()
+    };
+    const targetRama = val("skRama");
+    if(s){
+      st.ramas.forEach(r => { r.skills = r.skills.filter(x => x.id !== s.id); });
+      (st.ramas.find(r=>r.id===targetRama)||st.ramas[0]).skills.push({...s, ...data});
+    }else{
+      (st.ramas.find(r=>r.id===targetRama)||st.ramas[0]).skills.push({id:uid("s"), ...data});
+    }
+    save(); renderAll(); checkMilestones();
+  });
+}
+
+function branchForm(id){
+  const r = id ? st.ramas.find(x=>x.id===id) : null;
+  openDlg(r ? "Editar rama" : "Nueva rama", `
+    <label for="brName">Nombre</label>
+    <input type="text" id="brName" value="${esc(r?r.name:"")}" placeholder="Cocina del mundo">
+    <label for="brIcon">Ícono</label>
+    <input type="text" id="brIcon" value="${esc(r?r.icon:"✦")}" maxlength="4">
+  `, () => {
+    const name = val("brName").trim();
+    if(!name){ alert("Ponle un nombre a la rama."); return false; }
+    if(r){ r.name = name; r.icon = val("brIcon").trim()||"✦"; }
+    else st.ramas.push({id:uid("r"), name, icon:val("brIcon").trim()||"✦", skills:[]});
+    save(); renderAll();
+  });
+}
+
+function questForm(id){
+  const q = id ? st.misiones.find(x=>x.id===id) : null;
+  openDlg(q ? "Editar misión" : "Nueva misión", `
+    <label for="qCh">Capítulo</label>
+    <input type="text" id="qCh" value="${esc(q?q.chapter:"Capítulo I")}" placeholder="Capítulo I">
+    <label for="qTitle">Meta</label>
+    <input type="text" id="qTitle" value="${esc(q?q.title:"")}" placeholder="Viajar a Japón">
+    <label for="qDesc">Detalle</label>
+    <textarea id="qDesc" placeholder="Qué significa cumplirla">${esc(q?q.desc:"")}</textarea>
+  `, () => {
+    const title = val("qTitle").trim();
+    if(!title){ alert("Ponle un título a la misión."); return false; }
+    if(q){ Object.assign(q, {chapter:val("qCh").trim(), title, desc:val("qDesc").trim()}); }
+    else st.misiones.push({id:uid("q"), chapter:val("qCh").trim(), title, desc:val("qDesc").trim(), done:false});
+    save(); renderQuests();
+  });
+}
+
+document.getElementById("bEditChar").onclick = () => {
+  openDlg("Personaje", `
+    <label for="cName">Nombre</label>
+    <input type="text" id="cName" value="${esc(st.char.name)}">
+    <label for="cClass">Clase</label>
+    <input type="text" id="cClass" value="${esc(st.char.clase)}" list="clases">
+    <datalist id="clases">
+      <option>Erudito errante</option><option>Bardo de garaje</option><option>Explorador urbano</option>
+      <option>Artífice doméstico</option><option>Druida de balcón</option><option>Monje de rutina</option>
+      <option>Cronista</option>
+    </datalist>
+    <label for="cPortrait">Ícono</label>
+    <input type="text" id="cPortrait" value="${esc(st.char.portrait)}" maxlength="4">
+    <label for="cConcept">Concepto</label>
+    <textarea id="cConcept">${esc(st.char.concept)}</textarea>
+  `, () => {
+    st.char.name = val("cName").trim() || "Mauri";
+    st.char.clase = val("cClass").trim();
+    st.char.portrait = val("cPortrait").trim() || "🧙";
+    st.char.concept = val("cConcept").trim();
+    save(); renderHeader(); renderFicha();
+  });
+};
+document.getElementById("bAddBranch").onclick = () => branchForm(null);
+document.getElementById("bAddQuest").onclick = () => questForm(null);
+document.getElementById("bClearLog").onclick = () => {
+  if(!confirm("¿Borrar la crónica? Los niveles y misiones no se tocan.")) return;
+  st.log = []; save(); renderLog();
+};
+
+/* ---------- dado ---------- */
+let rolling = false;
+document.getElementById("bRoll").onclick = () => {
+  if(rolling) return;
+  rolling = true;
+  const die = document.getElementById("d20");
+  const dc = +val("dDC");
+  const sel = val("dMod");
+  const sc = attrScores();
+  let mod = 0, source = "sin bonificador", detail = "";
+  if(sel.startsWith("a:")){
+    const k = sel.slice(2);
+    mod = modOf(sc[k]); source = ATTRS[k][0];
+    detail = `${source} ${sc[k]} (${fmt(mod)})`;
+  }else if(sel.startsWith("s:")){
+    const s = findSkill(sel.slice(2));
+    if(s){
+      const b = skillBonus(s, sc);
+      mod = b.total; source = s.name;
+      detail = `${s.name}: competencia ${fmt(b.prof)} + ${b.attr?ATTRS[b.attr][0]:"atributo"} ${fmt(b.attrMod)}`;
+    }
+  }
+  const d = 1 + Math.floor(Math.random()*20);
+  die.className = "d20 rolling";
+  document.getElementById("dVerdict").textContent = "";
+  document.getElementById("dCalc").textContent = "";
+  let ticks = 0;
+  const spin = setInterval(() => {
+    die.textContent = 1 + Math.floor(Math.random()*20);
+    if(++ticks > 16){
+      clearInterval(spin);
+      settle(d, mod, dc, source, detail, die);
+      rolling = false;
+    }
+  }, 55);
+};
+
+function settle(d, mod, dc, source, detail, die){
+  const total = d + mod;
+  const crit = d === 20, fumble = d === 1;
+  const win = crit || (!fumble && total >= dc);
+  die.className = "d20" + (crit?" crit20":fumble?" crit1":"");
+  die.textContent = d;
+  if(crit || fumble){
+    const f = document.getElementById("flash");
+    f.style.background = crit ? "radial-gradient(circle,#e8c75a55,transparent 70%)" : "radial-gradient(circle,#9b2c2266,transparent 70%)";
+    f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+    if(navigator.vibrate) navigator.vibrate(crit?[30,40,80]:[120]);
+  }
+  const label = crit ? "¡Éxito crítico!" : fumble ? "Pifia" : win ? "Éxito" : "Fallo";
+  const v = document.getElementById("dVerdict");
+  v.textContent = label; v.className = "verdict " + (win?"ok":"no");
+  document.getElementById("dCalc").textContent =
+    `${d} ${fmt(mod)} = ${total} contra CD ${dc}` + (detail ? " · " + detail : "");
+  const decision = val("dDecision").trim();
+  st.rolls.unshift({id:uid("t"), when:Date.now(), decision, die:d, mod, total, dc, win, label, source});
+  st.rolls = st.rolls.slice(0,40);
+  save(); renderRolls();
+  if(crit || fumble){
+    chronicle(crit?"Crítico":"Pifia",
+      crit ? `El dado cae en 20. ${decision?"«"+decision+"»: ":""}el destino no solo acepta, aplaude.`
+           : `El dado cae en 1. ${decision?"«"+decision+"»: ":""}el máster disimula una sonrisa y anota algo que no te deja leer.`);
+  }
+}
+
+/* ---------- datos ---------- */
+document.getElementById("bExport").onclick = () => {
+  const blob = new Blob([JSON.stringify(st, null, 2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "vida-rol-" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+};
+document.getElementById("bImport").onclick = () => document.getElementById("fileIn").click();
+document.getElementById("fileIn").onchange = ev => {
+  const f = ev.target.files[0];
+  if(!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    try{
+      const d = JSON.parse(fr.result);
+      if(!d || !Array.isArray(d.ramas)) throw 0;
+      if(!confirm("Esto reemplaza lo que tienes guardado. ¿Seguir?")) return;
+      st = d; st.log = st.log||[]; st.rolls = st.rolls||[];
+      st.seen = st.seen||{lvl:0, attrs:{}, unlocked:[]};
+      save(); renderAll();
+      toast("Datos", "Copia importada.");
+    }catch(e){ alert("Ese archivo no es una copia válida."); }
+  };
+  fr.readAsText(f);
+  ev.target.value = "";
+};
+document.getElementById("bReset").onclick = () => {
+  if(!confirm("¿Borrar personaje, skills, misiones y crónica, y volver a empezar?")) return;
+  st = seed(); save(); renderAll(); checkMilestones();
+};
+
+/* ---------- navegación ---------- */
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x===b));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-"+b.dataset.view));
+  window.scrollTo({top:0, behavior:"instant"});
+});
+
+/* ---------- arranque ---------- */
+renderAll();
+st.seen.lvl = st.seen.lvl || charLevel();
+if(!Object.keys(st.seen.attrs).length){
+  const sc = attrScores(); Object.keys(sc).forEach(k => st.seen.attrs[k] = sc[k]);
+}
+allSkills().forEach(s => {
+  if((s.requires||[]).length && unlockState(s).open && !st.seen.unlocked.includes(s.id)) st.seen.unlocked.push(s.id);
+});
+save();
+</script>
+</body>
+</html>
