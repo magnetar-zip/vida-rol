@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0d0a07">
-<title>Crónica de Mauri</title>
+<title>Crónica</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
 <style>
 :root{
@@ -350,6 +350,8 @@ const ATTRS = {
   INT:["Inteligencia","INT"], SAB:["Sabiduría","SAB"], CAR:["Carisma","CAR"]
 };
 const uid = p => p + Math.random().toString(36).slice(2,8);
+const charName = () => (st.char.name||"").trim() || "Tu personaje";
+const charClass = () => (st.char.clase||"").trim() || "Sin clase todavía";
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* nombres del árbol original, para enlazarlos con el catálogo */
@@ -363,57 +365,23 @@ const ALIAS = {
 
 /* ---------- estado inicial ---------- */
 function seed(){
-  const S = (cat, name, attrs, requires) => ({id:uid("s"), cat, name, attrs, level:0, requires:requires||[], note:""});
-  const ramas = [
-    {id:"r_idi", cat:"idiomas", icon:"🗣️", name:"Idiomas", skills:[
-      S("jp_hiragana","Hiragana",["INT"]),
-      S("jp_katakana","Katakana",["INT"]),
-      S("jp_kanji_n5","Kanji N5",["INT","SAB"],[{skill:"jp_hiragana",level:5},{skill:"jp_katakana",level:5}]),
-      S("jp_conv_basica","Conversación básica en japonés",["CAR","INT"],[{skill:"jp_hiragana",level:3}])
-    ]},
-    {id:"r_mus", cat:"musica", icon:"🎵", name:"Música", skills:[
-      S("mu_partituras","Leer partituras",["INT"]),
-      S("mu_ritmo","Ritmo",["DES"]),
-      S("mu_guitarra","Guitarra",["DES","CAR"],[{skill:"mu_partituras",level:3}])
-    ]},
-    {id:"r_cie", cat:"cielo", icon:"🔭", name:"Cielo y naturaleza", skills:[
-      S("as_foto_amplia","Astrofotografía de campo amplio",["SAB","DES"]),
-      S("na_aves_vista","Identificar aves por vista",["SAB"]),
-      S("na_plantas","Identificar plantas nativas",["SAB"])
-    ]},
-    {id:"r_cre", cat:"creacion", icon:"🎨", name:"Creación", skills:[
-      S("cr_juegos","Diseño de juegos de mesa",["INT","CAR"]),
-      S("cr_lapiz","Ilustración a lápiz",["DES"]),
-      S("cr_journaling","Journaling",["SAB"])
-    ]},
-    {id:"r_tec", cat:"tecnica", icon:"⚙️", name:"Técnica", skills:[
-      S("te_programacion","Programación",["INT"]),
-      S("te_electronica","Electrónica básica",["INT","DES"]),
-      S("te_domotica","Domótica",["INT"],[{skill:"te_programacion",level:3},{skill:"te_electronica",level:3}])
-    ]},
-    {id:"r_cue", cat:"cuerpo", icon:"💪", name:"Cuerpo", skills:[
-      S("cu_fuerza","Fuerza",["FUE"]),
-      S("cu_boulder","Escalada en boulder",["FUE","DES"],[{skill:"cu_fuerza",level:3}]),
-      S("cu_voley_recepcion","Vóley: recepción",["DES"])
-    ]},
-    {id:"r_dia", cat:"diaria", icon:"🏠", name:"Vida diaria", skills:[
-      S("vd_cocina_veg","Cocina vegetariana",["CON","SAB"]),
-      S("vd_manejo","Manejo",["DES"]),
-      S("vd_bricolaje","Bricolaje",["FUE","DES"])
-    ]}
-  ];
-  const bySlug = {};
-  ramas.forEach(r => r.skills.forEach(s => bySlug[s.cat] = s.id));
-  ramas.forEach(r => r.skills.forEach(s => {
-    s.requires = s.requires.map(q => ({skill: bySlug[q.skill], level:q.level})).filter(q => q.skill);
-  }));
+  const R = (id, cat, icon, name) => ({id, cat, icon, name, skills:[]});
   return {
-    char:{name:"Mauri", clase:"Erudito errante", portrait:"🧙", concept:"Aprende de todo un poco y anota lo que encuentra."},
-    ramas,
-    misiones:[
-      {id:uid("q"), chapter:"Capítulo I", title:"Leer un manga entero en japonés", desc:"Sin diccionario al lado, aunque sea uno fácil.", done:false},
-      {id:uid("q"), chapter:"Capítulo I", title:"Tocar una canción completa de memoria", desc:"De principio a fin, sin parar a mirar la partitura.", done:false}
+    char:{name:"", clase:"", portrait:"🧙", concept:""},
+    ramas:[
+      R("r_idi","idiomas","🗣️","Idiomas"),
+      R("r_mus","musica","🎵","Música"),
+      R("r_cue","cuerpo","💪","Deporte y cuerpo"),
+      R("r_cre","creacion","🎨","Arte y creación"),
+      R("r_coc","cocina","🍳","Cocina"),
+      R("r_tec","tecnica","⚙️","Tecnología"),
+      R("r_cas","diaria","🔧","Casa y oficios"),
+      R("r_nat","cielo","🌿","Naturaleza y aire libre"),
+      R("r_din","dinero","💰","Dinero y trabajo"),
+      R("r_men","mente","🧘","Mente y bienestar"),
+      R("r_soc","social","💬","Gente y comunicación")
     ],
+    misiones:[],
     log:[], rolls:[], seen:{lvl:0, attrs:{}, unlocked:[], test:false}
   };
 }
@@ -648,8 +616,8 @@ function renderAll(){
 }
 
 function renderHeader(){
-  document.getElementById("hName").textContent = st.char.name || "Sin nombre";
-  document.getElementById("hClass").textContent = st.char.clase || "";
+  document.getElementById("hName").textContent = charName();
+  document.getElementById("hClass").textContent = charClass();
   document.getElementById("hLvl").textContent = charLevel();
   document.querySelector(".crest").textContent = st.char.portrait || "🎲";
 }
@@ -660,8 +628,8 @@ function renderTestCall(){
 }
 
 function renderFicha(){
-  document.getElementById("fName").textContent = st.char.name || "Sin nombre";
-  document.getElementById("fClass").textContent = st.char.clase || "";
+  document.getElementById("fName").textContent = charName();
+  document.getElementById("fClass").textContent = charClass();
   document.getElementById("fPortrait").textContent = st.char.portrait || "🧙";
   document.getElementById("fConcept").textContent = st.char.concept || "";
   const tot = totalLevels(), lvl = charLevel(), next = lvl*5;
@@ -690,7 +658,15 @@ let treeDrawn = false;
 function renderTree(){
   const open = new Set([...document.querySelectorAll(".branch[open]")].map(d=>d.dataset.id));
   const openAll = !treeDrawn; treeDrawn = true;
-  document.getElementById("treeWrap").innerHTML = st.ramas.map(r => {
+  const vacio = st.ramas.every(r => !r.skills.length);
+  document.getElementById("treeWrap").innerHTML = (vacio ? `<div class="card call">
+      <h2>Tu árbol está vacío</h2>
+      <p class="muted" style="margin:0 0 10px">Haz el test inicial para partir con lo que ya sabes, o busca en el catálogo las skills que te interesen.</p>
+      <div class="row">
+        <button class="btn gold" data-act="test">Test inicial</button>
+        <button class="btn" data-act="goexplore">Explorar skills</button>
+      </div>
+    </div>` : "") + st.ramas.map(r => {
     const done = r.skills.filter(s=>s.level>0).length;
     return `<details class="branch" data-id="${r.id}" ${openAll||open.has(r.id)?"open":""}>
       <summary>
@@ -877,6 +853,7 @@ document.addEventListener("click", ev => {
   if(act === "setlvl") return setLevel(b.dataset.s, +b.dataset.v);
   if(act === "addcat") return addFromCatalog(b.dataset.c);
   if(act === "test") return testForm();
+  if(act === "goexplore") return document.querySelector('nav button[data-view="explorar"]').click();
   if(act === "editskill") return skillForm(b.dataset.s);
   if(act === "addskill") return skillForm(null, b.dataset.r);
   if(act === "delskill"){
@@ -1045,7 +1022,16 @@ function testForm(){
     return best;
   };
 
-  let body = `<p class="muted">Responde lo que te haga sentido y salta el resto. Lo que digas que manejas queda en tu árbol, con sus pasos previos ya abiertos.</p>`;
+  let body = `<p class="muted">Responde lo que te haga sentido y salta el resto. Lo que digas que manejas queda en tu árbol, con sus pasos previos ya abiertos.</p>
+    <label for="tName">¿Cómo te llamas?</label>
+    <input type="text" id="tName" value="${esc(st.char.name||"")}" placeholder="Tu nombre">
+    <label for="tClass">¿Y tu clase?</label>
+    <input type="text" id="tClass" value="${esc(st.char.clase||"")}" placeholder="Erudito errante, bardo de garaje, lo que quieras" list="clases2">
+    <datalist id="clases2">
+      <option>Erudito errante</option><option>Bardo de garaje</option><option>Explorador urbano</option>
+      <option>Artífice doméstico</option><option>Druida de balcón</option><option>Monje de rutina</option>
+      <option>Cronista</option>
+    </datalist>`;
   catRamas().forEach(r => {
     const qs = CAT.test.filter(t => t.rama === r.id);
     if(!qs.length) return;
@@ -1065,11 +1051,14 @@ function testForm(){
   });
 
   openDlg("Test inicial", body, () => {
+    const nm = val("tName").trim(), cl = val("tClass").trim();
+    if(nm) st.char.name = nm;
+    if(cl) st.char.clase = cl;
     const answers = [...document.querySelectorAll(".tq")]
       .map(s => ({slug:s.dataset.skill, level:+s.value}))
       .filter(a => a.level > 0);
     if(!answers.length){
-      st.seen.test = true; save(); renderTestCall();
+      st.seen.test = true; save(); renderAll();
       toast("Test", "No marcaste nada. Puedes rehacerlo cuando quieras desde la ficha.");
       return;
     }
@@ -1110,7 +1099,7 @@ document.getElementById("bEditChar").onclick = () => {
     <label for="cConcept">Concepto</label>
     <textarea id="cConcept">${esc(st.char.concept)}</textarea>
   `, () => {
-    st.char.name = val("cName").trim() || "Mauri";
+    st.char.name = val("cName").trim();
     st.char.clase = val("cClass").trim();
     st.char.portrait = val("cPortrait").trim() || "🧙";
     st.char.concept = val("cConcept").trim();
